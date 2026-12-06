@@ -1,0 +1,3122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<roblox version="4">
+  <Item class="DataModel" referent="RBX008bdd9a6771">
+    <Properties>
+      <string name="Name" />
+    </Properties>
+    <Item class="Workspace" referent="RBX524868d39a6a">
+      <Properties>
+        <string name="Name">Workspace</string>
+      </Properties>
+      <Item class="Part" referent="RBX35fdae085fd1">
+        <Properties>
+          <string name="Name">Baseplate</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>-1</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>300</X>
+            <Y>2</Y>
+            <Z>220</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">194</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="RBX528ebe0181bf">
+        <Properties>
+          <string name="Name">MAPA_Pasarela</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>1</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>18</X>
+            <Y>1</Y>
+            <Z>150</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">100</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="RBX5bfe02f42839">
+        <Properties>
+          <string name="Name">SPAWNTHING</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>68</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>18</X>
+            <Y>1</Y>
+            <Z>10</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">100</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="RBX0c692ed20b43">
+        <Properties>
+          <string name="Name">DESPAWNTHING</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>2</Y>
+            <Z>-68</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>18</X>
+            <Y>1</Y>
+            <Z>10</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">21</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="RBXbe65534a9241">
+        <Properties>
+          <string name="Name">Rail_Left</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-9.5</X>
+            <Y>2.5</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>1</X>
+            <Y>2</Y>
+            <Z>150</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">23</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="RBX6a9d23121148">
+        <Properties>
+          <string name="Name">Rail_Right</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>9.5</X>
+            <Y>2.5</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>1</X>
+            <Y>2</Y>
+            <Z>150</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">23</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+      <Item class="Model" referent="RBX5f72ae35f2ae">
+        <Properties>
+          <string name="Name">Base1</string>
+        </Properties>
+        <Item class="Part" referent="RBX8c82fb222957">
+          <Properties>
+            <string name="Name">Base1_Floor</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>0.2</Y>
+              <Z>-55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>1</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX15d231fe25ec">
+          <Properties>
+            <string name="Name">Base1_Back</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>5</Y>
+              <Z>-72</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>10</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX4fd7f22ad610">
+          <Properties>
+            <string name="Name">Base1_Left</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-106</X>
+              <Y>5</Y>
+              <Z>-55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX797172d56019">
+          <Properties>
+            <string name="Name">Base1_Right</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-64</X>
+              <Y>5</Y>
+              <Z>-55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX185813e04c5f">
+          <Properties>
+            <string name="Name">Base1_Sign</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>7</Y>
+              <Z>-38</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>12</X>
+              <Y>5</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXf2e58ffc3b9a">
+          <Properties>
+            <string name="Name">Slot_1</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-100.0</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXa5b7e35ed8fd">
+          <Properties>
+            <string name="Name">Slot_2</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-92.5</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXa805f3ee2c4e">
+          <Properties>
+            <string name="Name">Slot_3</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85.0</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX59f5123f3674">
+          <Properties>
+            <string name="Name">Slot_4</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-77.5</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX8cf1cad400e3">
+          <Properties>
+            <string name="Name">Slot_5</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-70.0</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX48e5b9b33858">
+          <Properties>
+            <string name="Name">Slot_6</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-100.0</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXfc98b75a92d6">
+          <Properties>
+            <string name="Name">Slot_7</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-92.5</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX0465aa515fbd">
+          <Properties>
+            <string name="Name">Slot_8</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85.0</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXf664b6f8a2e7">
+          <Properties>
+            <string name="Name">Slot_9</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-77.5</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXbcccefba21f0">
+          <Properties>
+            <string name="Name">Slot_10</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-70.0</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="RBX667fbb4791a7">
+        <Properties>
+          <string name="Name">Base2</string>
+        </Properties>
+        <Item class="Part" referent="RBX59ca8c92bce2">
+          <Properties>
+            <string name="Name">Base2_Floor</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>0.2</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>1</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX0212f7db31ee">
+          <Properties>
+            <string name="Name">Base2_Back</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>5</Y>
+              <Z>-17</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>10</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX1eb8686d7153">
+          <Properties>
+            <string name="Name">Base2_Left</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-106</X>
+              <Y>5</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX8c2479390b0f">
+          <Properties>
+            <string name="Name">Base2_Right</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-64</X>
+              <Y>5</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXcca39fb9f5a4">
+          <Properties>
+            <string name="Name">Base2_Sign</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>7</Y>
+              <Z>17</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>12</X>
+              <Y>5</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXb127dc1474d6">
+          <Properties>
+            <string name="Name">Slot_1</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-100.0</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXe33cf813a48d">
+          <Properties>
+            <string name="Name">Slot_2</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-92.5</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXef2539e830be">
+          <Properties>
+            <string name="Name">Slot_3</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85.0</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX44abba2a6e61">
+          <Properties>
+            <string name="Name">Slot_4</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-77.5</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX43893e9f8813">
+          <Properties>
+            <string name="Name">Slot_5</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-70.0</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX3c7876ca929e">
+          <Properties>
+            <string name="Name">Slot_6</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-100.0</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX239420c7c949">
+          <Properties>
+            <string name="Name">Slot_7</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-92.5</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXb398a026b7e0">
+          <Properties>
+            <string name="Name">Slot_8</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85.0</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXd323a7fe3856">
+          <Properties>
+            <string name="Name">Slot_9</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-77.5</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX002431e92184">
+          <Properties>
+            <string name="Name">Slot_10</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-70.0</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="RBX5f34163ce745">
+        <Properties>
+          <string name="Name">Base3</string>
+        </Properties>
+        <Item class="Part" referent="RBXc4e279ddcb98">
+          <Properties>
+            <string name="Name">Base3_Floor</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>0.2</Y>
+              <Z>55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>1</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXee190c7465d8">
+          <Properties>
+            <string name="Name">Base3_Back</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>5</Y>
+              <Z>38</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>10</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX245a6afd0ffb">
+          <Properties>
+            <string name="Name">Base3_Left</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-106</X>
+              <Y>5</Y>
+              <Z>55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXb695943d2518">
+          <Properties>
+            <string name="Name">Base3_Right</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-64</X>
+              <Y>5</Y>
+              <Z>55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX636a242bfdfb">
+          <Properties>
+            <string name="Name">Base3_Sign</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85</X>
+              <Y>7</Y>
+              <Z>72</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>12</X>
+              <Y>5</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXa29410f32a17">
+          <Properties>
+            <string name="Name">Slot_1</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-100.0</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXc33bb5bff69f">
+          <Properties>
+            <string name="Name">Slot_2</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-92.5</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXfef53f0fe4be">
+          <Properties>
+            <string name="Name">Slot_3</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85.0</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXdc68586aeab8">
+          <Properties>
+            <string name="Name">Slot_4</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-77.5</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX8dc703dcf49e">
+          <Properties>
+            <string name="Name">Slot_5</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-70.0</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX9f8693d71b06">
+          <Properties>
+            <string name="Name">Slot_6</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-100.0</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX55cb6670b2fd">
+          <Properties>
+            <string name="Name">Slot_7</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-92.5</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX150f7ed61a28">
+          <Properties>
+            <string name="Name">Slot_8</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-85.0</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX33b5547ad11b">
+          <Properties>
+            <string name="Name">Slot_9</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-77.5</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX25c164a4d623">
+          <Properties>
+            <string name="Name">Slot_10</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>-70.0</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="RBX20bf01922cc1">
+        <Properties>
+          <string name="Name">Base4</string>
+        </Properties>
+        <Item class="Part" referent="RBXf353c1dbf243">
+          <Properties>
+            <string name="Name">Base4_Floor</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>0.2</Y>
+              <Z>-55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>1</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">23</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXa0bec6159b9f">
+          <Properties>
+            <string name="Name">Base4_Back</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>5</Y>
+              <Z>-72</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>10</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX72164783a595">
+          <Properties>
+            <string name="Name">Base4_Left</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>64</X>
+              <Y>5</Y>
+              <Z>-55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX8b35b523c1ac">
+          <Properties>
+            <string name="Name">Base4_Right</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>106</X>
+              <Y>5</Y>
+              <Z>-55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX8f087df7a204">
+          <Properties>
+            <string name="Name">Base4_Sign</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>7</Y>
+              <Z>-38</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>12</X>
+              <Y>5</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX1980b4407a12">
+          <Properties>
+            <string name="Name">Slot_1</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>70.0</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX0c0ccf24b139">
+          <Properties>
+            <string name="Name">Slot_2</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>77.5</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXaa9ea6eab677">
+          <Properties>
+            <string name="Name">Slot_3</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85.0</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXfa05860f73a2">
+          <Properties>
+            <string name="Name">Slot_4</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>92.5</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXf74961c339c3">
+          <Properties>
+            <string name="Name">Slot_5</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>100.0</X>
+              <Y>1.2</Y>
+              <Z>-62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXd394901f9b90">
+          <Properties>
+            <string name="Name">Slot_6</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>70.0</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX0ac26148fd14">
+          <Properties>
+            <string name="Name">Slot_7</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>77.5</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX595bd4f9ae61">
+          <Properties>
+            <string name="Name">Slot_8</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85.0</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXfb0a937d1297">
+          <Properties>
+            <string name="Name">Slot_9</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>92.5</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX1a5c9bb8eacf">
+          <Properties>
+            <string name="Name">Slot_10</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>100.0</X>
+              <Y>1.2</Y>
+              <Z>-48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="RBXa24605700547">
+        <Properties>
+          <string name="Name">Base5</string>
+        </Properties>
+        <Item class="Part" referent="RBX30692630d87c">
+          <Properties>
+            <string name="Name">Base5_Floor</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>0.2</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>1</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">23</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX33b7b0fb4eb8">
+          <Properties>
+            <string name="Name">Base5_Back</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>5</Y>
+              <Z>-17</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>10</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX4b44dc140f5a">
+          <Properties>
+            <string name="Name">Base5_Left</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>64</X>
+              <Y>5</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX47fdbeb80a06">
+          <Properties>
+            <string name="Name">Base5_Right</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>106</X>
+              <Y>5</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX0464c97e497f">
+          <Properties>
+            <string name="Name">Base5_Sign</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>7</Y>
+              <Z>17</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>12</X>
+              <Y>5</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX51b7921096a0">
+          <Properties>
+            <string name="Name">Slot_1</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>70.0</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXb3f31ef16170">
+          <Properties>
+            <string name="Name">Slot_2</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>77.5</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX1f435bac0d53">
+          <Properties>
+            <string name="Name">Slot_3</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85.0</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXcc7d42f090f1">
+          <Properties>
+            <string name="Name">Slot_4</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>92.5</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXcb4f0d752989">
+          <Properties>
+            <string name="Name">Slot_5</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>100.0</X>
+              <Y>1.2</Y>
+              <Z>-7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX7c81a1e09ef8">
+          <Properties>
+            <string name="Name">Slot_6</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>70.0</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX79e77cc198d1">
+          <Properties>
+            <string name="Name">Slot_7</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>77.5</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX1d9fed22e42c">
+          <Properties>
+            <string name="Name">Slot_8</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85.0</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX8ea31f028312">
+          <Properties>
+            <string name="Name">Slot_9</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>92.5</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX89306ec3cf22">
+          <Properties>
+            <string name="Name">Slot_10</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>100.0</X>
+              <Y>1.2</Y>
+              <Z>7</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="RBX61f349075c22">
+        <Properties>
+          <string name="Name">Base6</string>
+        </Properties>
+        <Item class="Part" referent="RBX8e8dd3c3ca6a">
+          <Properties>
+            <string name="Name">Base6_Floor</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>0.2</Y>
+              <Z>55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>1</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">23</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX809adb60a90f">
+          <Properties>
+            <string name="Name">Base6_Back</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>5</Y>
+              <Z>38</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>42</X>
+              <Y>10</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX3d2db4fc3742">
+          <Properties>
+            <string name="Name">Base6_Left</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>64</X>
+              <Y>5</Y>
+              <Z>55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXb8229ae6a024">
+          <Properties>
+            <string name="Name">Base6_Right</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>106</X>
+              <Y>5</Y>
+              <Z>55</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>1</X>
+              <Y>10</Y>
+              <Z>36</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXc58eb8992244">
+          <Properties>
+            <string name="Name">Base6_Sign</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85</X>
+              <Y>7</Y>
+              <Z>72</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>12</X>
+              <Y>5</Y>
+              <Z>1</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">100</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX07e263ff57fa">
+          <Properties>
+            <string name="Name">Slot_1</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>70.0</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX5e67c2025ee5">
+          <Properties>
+            <string name="Name">Slot_2</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>77.5</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXe0e85edf90cf">
+          <Properties>
+            <string name="Name">Slot_3</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85.0</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXb1e84bea92f3">
+          <Properties>
+            <string name="Name">Slot_4</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>92.5</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXe93fa0178f4e">
+          <Properties>
+            <string name="Name">Slot_5</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>100.0</X>
+              <Y>1.2</Y>
+              <Z>48</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX215601d979e3">
+          <Properties>
+            <string name="Name">Slot_6</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>70.0</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX1befd651d31b">
+          <Properties>
+            <string name="Name">Slot_7</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>77.5</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX41f9ab600d1d">
+          <Properties>
+            <string name="Name">Slot_8</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>85.0</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBXa3d574fa2941">
+          <Properties>
+            <string name="Name">Slot_9</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>92.5</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+        <Item class="Part" referent="RBX6912235e426e">
+          <Properties>
+            <string name="Name">Slot_10</string>
+            <bool name="Anchored">true</bool>
+            <CoordinateFrame name="CFrame">
+              <X>100.0</X>
+              <Y>1.2</Y>
+              <Z>62</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <Vector3 name="Size">
+              <X>6</X>
+              <Y>0.5</Y>
+              <Z>6</Z>
+            </Vector3>
+            <BrickColor name="BrickColor">194</BrickColor>
+            <token name="Material">256</token>
+            <float name="Transparency">0</float>
+            <bool name="CanCollide">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Part" referent="RBX68c0919cd86f">
+        <Properties>
+          <string name="Name">SHOP_Platform</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>1</Y>
+            <Z>-91</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>36</X>
+            <Y>1</Y>
+            <Z>18</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">100</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="RBX6cc3750b0493">
+        <Properties>
+          <string name="Name">INDEX_Platform</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>42</X>
+            <Y>1</Y>
+            <Z>-91</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>28</X>
+            <Y>1</Y>
+            <Z>18</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">23</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="RBX237649d1cf41">
+        <Properties>
+          <string name="Name">REBIRTH_Platform</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-42</X>
+            <Y>1</Y>
+            <Z>-91</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <Vector3 name="Size">
+            <X>28</X>
+            <Y>1</Y>
+            <Z>18</Z>
+          </Vector3>
+          <BrickColor name="BrickColor">21</BrickColor>
+          <token name="Material">256</token>
+          <float name="Transparency">0</float>
+          <bool name="CanCollide">true</bool>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Lighting" referent="RBXed36bb6a8399">
+      <Properties>
+        <string name="Name">Lighting</string>
+        <float name="Brightness">2</float>
+        <float name="ClockTime">14</float>
+        <Color3 name="Ambient">
+          <R>0.5</R>
+          <G>0.5</G>
+          <B>0.5</B>
+        </Color3>
+      </Properties>
+    </Item>
+    <Item class="ReplicatedStorage" referent="RBX700fda051a4e">
+      <Properties>
+        <string name="Name">ReplicatedStorage</string>
+      </Properties>
+    </Item>
+    <Item class="ServerScriptService" referent="RBX926b5abbb677">
+      <Properties>
+        <string name="Name">ServerScriptService</string>
+      </Properties>
+      <Item class="Script" referent="RBX7e540b5c4f4b">
+        <Properties>
+          <string name="Name">StealAccountServer</string>
+          <ProtectedString name="Source">
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+
+local names = {
+ {"builderman","Común",50,1},{"jandel","Común",50,1},{"Nikilis","Común",50,1},
+ {"Shedletsky","Común",50,1},{"Stickmasterluke","Común",50,1},{"MiniToon","Común",50,1},
+ {"mygame43","Común",50,1},{"asimo3089","Común",50,1},{"alexnewtron","Común",50,1},
+ {"Dued1","Común",50,1},{"badcc","Común",50,1},{"TypicalType","Poco común",25,3},
+ {"Bethink","Poco común",25,3},{"Defaultio","Poco común",25,3},{"loleris","Poco común",25,3},
+ {"Vurse","Poco común",25,3},{"Crazyblox","Poco común",25,3},{"Maximum_ADHD","Poco común",25,3},
+ {"berezaa","Raro",15,8},{"Den_S","Raro",15,8},{"litozinnamon","Raro",15,8},
+ {"Quenty","Raro",15,8},{"shaylan007","Raro",15,8},{"Onett","Épico",7,20},
+ {"Coeptus","Épico",7,20},{"NewFissy","Épico",7,20},{"Preston_Username","Legendario",2.5,50},
+ {"valentin_vicentini","Legendario",2.5,50},{"LilNasX","Mítico",0.5,150},{"Rip_TocinoRivals","Mítico",0.5,150}
+}
+local spawnPart = Workspace:WaitForChild("SPAWNTHING")
+local endPart = Workspace:WaitForChild("DESPAWNTHING")
+local bases = {}
+for i=1,6 do bases[i]=Workspace:WaitForChild("Base"..i) end
+local ownerBase = {}
+local owned = {}
+local cash = {}
+local function makePart(parent,name,size,cf,color)
+ local p=Instance.new("Part"); p.Name=name; p.Size=size; p.CFrame=cf; p.Anchored=true; p.Color=color; p.Parent=parent; return p
+end
+local function choose()
+ local total=0; for _,v in ipairs(names) do total=total+v[3] end
+ local r=math.random()*total; local n=0
+ for _,v in ipairs(names) do n=n+v[3]; if r&lt;=n then return v end end
+ return names[1]
+end
+local function makeDoll(name, rarity, income, parent, position, isWalk)
+ local m=Instance.new("Model"); m.Name=name
+ local root=makePart(m,"HumanoidRootPart",Vector3.new(2,2,1),CFrame.new(position),Color3.fromRGB(40,40,40))
+ local torso=makePart(m,"Torso",Vector3.new(2,2,1),CFrame.new(position+Vector3.new(0,1.5,0)),Color3.fromRGB(40,140,220))
+ local head=makePart(m,"Head",Vector3.new(1.4,1.4,1.4),CFrame.new(position+Vector3.new(0,3.2,0)),Color3.fromRGB(255,204,153))
+ m.PrimaryPart=root
+ local w1=Instance.new("WeldConstraint"); w1.Part0=root; w1.Part1=torso; w1.Parent=root
+ local w2=Instance.new("WeldConstraint"); w2.Part0=torso; w2.Part1=head; w2.Parent=torso
+ local prompt=Instance.new("ProximityPrompt"); prompt.ActionText="COMPRAR"; prompt.ObjectText=name.." · "..rarity; prompt.HoldDuration=0.25; prompt.MaxActivationDistance=12; prompt.Parent=root
+ local tag=Instance.new("BillboardGui"); tag.Size=UDim2.fromOffset(180,45); tag.StudsOffset=Vector3.new(0,3,0); tag.AlwaysOnTop=true; tag.MaxDistance=25; tag.Parent=head
+ local label=Instance.new("TextLabel"); label.Size=UDim2.fromScale(1,1); label.BackgroundTransparency=1; label.Text=name.."\\n"..rarity; label.TextScaled=true; label.TextColor3=Color3.new(1,1,1); label.TextStrokeTransparency=0.2; label.Parent=tag
+ m.Parent=parent
+ return m,prompt
+end
+local function assignBase(player)
+ for i,b in ipairs(bases) do
+  if not b:GetAttribute("OwnerUserId") then b:SetAttribute("OwnerUserId",player.UserId); ownerBase[player]=b; return b end
+ end
+end
+local function clearBase(player)
+ local b=ownerBase[player]; if b then b:SetAttribute("OwnerUserId",nil) end
+ ownerBase[player]=nil
+end
+local function setupPlayer(player)
+ local stats=Instance.new("Folder"); stats.Name="leaderstats"; stats.Parent=player
+ local money=Instance.new("IntValue"); money.Name="CASH"; money.Value=500; money.Parent=stats; cash[player]=money
+ owned[player]={}
+ assignBase(player)
+end
+Players.PlayerAdded:Connect(setupPlayer)
+Players.PlayerRemoving:Connect(function(p) clearBase(p); cash[p]=nil; owned[p]=nil end)
+for _,p in ipairs(Players:GetPlayers()) do setupPlayer(p) end
+
+local function buyNpc(player, model, info)
+ local base=ownerBase[player]; if not base then return end
+ local money=cash[player]; if not money then return end
+ local cost=info[4]*25
+ if money.Value&lt;cost then return end
+ money.Value-=cost
+ local list=owned[player]; if #list&gt;=10 then money.Value+=cost; return end
+ local slotIndex=#list+1
+ local slots={}
+ for _,d in ipairs(base:GetChildren()) do if d.Name:match("^Slot_") then table.insert(slots,d) end end
+ table.sort(slots,function(a,b) return tonumber(a.Name:match("%d+"))&lt;tonumber(b.Name:match("%d+")) end)
+ local slot=slots[slotIndex]; if not slot then return end
+ model:Destroy()
+ local pos=slot.Position+Vector3.new(0,2,0)
+ local doll=makeDoll(info[1],info[2],info[4],base,pos,false)
+ doll:FindFirstChild("HumanoidRootPart"):FindFirstChildOfClass("ProximityPrompt"):Destroy()
+ table.insert(list,{model=doll, income=info[4], stored=0, slot=slot})
+ local green=makePart(base,"COBRAR_"..slotIndex,Vector3.new(3,0.5,3),slot.CFrame*CFrame.new(0,0,2.5),Color3.fromRGB(0,255,80))
+ local click=Instance.new("ClickDetector"); click.MaxActivationDistance=20; click.Parent=green
+ click.MouseClick:Connect(function(who)
+  if who==player then
+   local entry=list[slotIndex]
+   if entry and entry.stored&gt;0 then money.Value+=math.floor(entry.stored); entry.stored=0 end
+  end
+ end)
+end
+
+local active={}
+task.spawn(function()
+ while true do
+  task.wait(2)
+  if #active&lt;10 then
+   local info=choose()
+   local start=spawnPart.Position+Vector3.new(0,3,0)
+   local m,prompt=makeDoll(info[1],info[2],info[4],Workspace,start,true)
+   prompt.Triggered:Connect(function(player) buyNpc(player,m,info) end)
+   table.insert(active,{model=m,info=info,position=start})
+  end
+ end
+end)
+RunService.Heartbeat:Connect(function(dt)
+ for i=#active,1,-1 do
+  local a=active[i]
+  if not a.model.Parent then table.remove(active,i)
+  else
+   local target=endPart.Position+Vector3.new(0,3,0)
+   local current=a.model:GetPivot().Position
+   local delta=target-current
+   if delta.Magnitude&lt;1 then a.model:Destroy(); table.remove(active,i)
+   else a.model:PivotTo(CFrame.new(current+delta.Unit*math.min(10*dt,delta.Magnitude), current+delta.Unit*math.min(10*dt,delta.Magnitude)+Vector3.new(0,0,-1))) end
+  end
+ end
+ for p,list in pairs(owned) do
+  for _,entry in ipairs(list) do entry.stored += entry.income*dt end
+ end
+end)
+</ProtectedString>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="StarterGui" referent="RBX34cf6d48acd5">
+      <Properties>
+        <string name="Name">StarterGui</string>
+      </Properties>
+      <Item class="ScreenGui" referent="RBXf55c5f50bc61">
+        <Properties>
+          <string name="Name">StealAccountUI</string>
+          <bool name="ResetOnSpawn">false</bool>
+          <bool name="IgnoreGuiInset">true</bool>
+        </Properties>
+        <Item class="LocalScript" referent="RBXb5dd02a7e11d">
+          <Properties>
+            <string name="Name">StealAccountUIClient</string>
+            <ProtectedString name="Source">
+local Players=game:GetService("Players")
+local player=Players.LocalPlayer
+local gui=script.Parent
+local function button(text,pos,size,color)
+ local b=Instance.new("TextButton"); b.Size=size; b.Position=pos; b.BackgroundColor3=color; b.Text=text; b.TextScaled=true; b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.Parent=gui
+ local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,10); c.Parent=b
+ return b
+end
+local title=button("STEAL A ACCOUNT",UDim2.fromScale(.02,.03),UDim2.fromScale(.24,.07),Color3.fromRGB(25,25,35))
+title.Active=false
+local cash=button("CASH: 500",UDim2.fromScale(.02,.12),UDim2.fromScale(.16,.06),Color3.fromRGB(0,150,80))
+cash.Active=false
+local function refresh()
+ local stats=player:WaitForChild("leaderstats",30)
+ if stats then
+  local value=stats:WaitForChild("CASH")
+  cash.Text="CASH: "..value.Value
+  value.Changed:Connect(function(v) cash.Text="CASH: "..v end)
+ end
+end
+task.spawn(refresh)
+local shop=button("SHOP",UDim2.fromScale(.82,.22),UDim2.fromScale(.15,.07),Color3.fromRGB(0,120,200))
+local index=button("INDEX",UDim2.fromScale(.82,.31),UDim2.fromScale(.15,.07),Color3.fromRGB(100,80,180))
+local rebirth=button("REBIRTH",UDim2.fromScale(.82,.40),UDim2.fromScale(.15,.07),Color3.fromRGB(190,100,20))
+local info=button("Compra personajes en la pasarela\\n y recoge CASH en los botones verdes.",UDim2.fromScale(.28,.82),UDim2.fromScale(.44,.12),Color3.fromRGB(30,30,40))
+info.TextWrapped=true; info.Active=false
+shop.MouseButton1Click:Connect(function() info.Text="SHOP: compra personajes acercándote y pulsando COMPRAR en la pasarela." end)
+index.MouseButton1Click:Connect(function() info.Text="INDEX: personajes disponibles: builderman, jandel, Nikilis y muchos más." end)
+rebirth.MouseButton1Click:Connect(function() info.Text="REBIRTH: sistema de reinicio pendiente de desbloqueo en esta versión." end)
+</ProtectedString>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="StarterPlayer" referent="RBX141b2565e710">
+      <Properties>
+        <string name="Name">StarterPlayer</string>
+      </Properties>
+      <Item class="StarterPlayerScripts" referent="RBX9dc52ad6eebb">
+        <Properties>
+          <string name="Name">StarterPlayerScripts</string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>
