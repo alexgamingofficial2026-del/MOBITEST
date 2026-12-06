@@ -1,0 +1,1582 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<Meta name="ExplicitAutoJoints">true</Meta>
+<External>null</External>
+<External>nil</External>
+<Item class="Workspace" referent="RBX2"><Properties><string name="Name">Workspace</string></Properties><Item class="Part" referent="RBX1"><Properties><bool name="Anchored">true</bool><string name="Name">Baseplate</string><Vector3 name="size"><X>700</X><Y>2</Y><Z>700</Z></Vector3><CoordinateFrame name="CFrame"><X>0</X><Y>-1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Color3uint8 name="Color3uint8">4283211868</Color3uint8></Properties></Item></Item>
+<Item class="ReplicatedStorage" referent="RBX5"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="RBX3"><Properties><string name="Name">AnimalData</string><ProtectedString name="Source"><![CDATA[-- AnimalData (ModuleScript en ReplicatedStorage)
+-- Catálogo de animales ORIGINALES. Agrega los tuyos copiando una fila.
+local M = {}
+
+local function C(r, g, b)
+	return Color3.fromRGB(r, g, b)
+end
+
+M.Rarities = {
+	Comun = {Name = "Común", Color = C(190, 190, 200)},
+	Raro = {Name = "Raro", Color = C(70, 160, 255)},
+	Epico = {Name = "Épico", Color = C(180, 90, 255)},
+	Legendario = {Name = "Legendario", Color = C(255, 190, 40)},
+	Mitico = {Name = "Mítico", Color = C(255, 70, 100)},
+}
+
+-- Kind: Quad | Bird | Frog | Octo   (cada uno tiene su propio constructor 3D)
+M.Animals = {
+	{Id = "Pollito", Name = "Pollito Pixel", Rarity = "Comun", Price = 100, Income = 2, Chance = 28,
+		Kind = "Bird", Scale = 0.95,
+		Body = C(255, 222, 70), Accent = C(255, 150, 40), Belly = C(255, 244, 170), Iris = C(90, 60, 20)},
+
+	{Id = "Rana", Name = "Rana Burbuja", Rarity = "Comun", Price = 250, Income = 5, Chance = 22,
+		Kind = "Frog", Scale = 1,
+		Body = C(80, 200, 110), Accent = C(36, 130, 80), Belly = C(210, 246, 180), Iris = C(255, 170, 30),
+		Aura = {C(170, 255, 255), C(255, 255, 255)}},
+
+	{Id = "Zorro", Name = "Zorro Neón", Rarity = "Raro", Price = 1000, Income = 20, Chance = 16,
+		Kind = "Quad", Ears = "Point", Tail = "Fluffy", Long = true, Scale = 1,
+		Body = C(255, 120, 40), Accent = C(255, 250, 245), Belly = C(255, 236, 215), Iris = C(40, 160, 255),
+		Aura = {C(255, 160, 60), C(255, 90, 30)}},
+
+	{Id = "Capibara", Name = "Capibara Rey", Rarity = "Raro", Price = 2500, Income = 50, Chance = 12,
+		Kind = "Quad", Ears = "Round", Tail = "Stub", Blunt = true, Scale = 1.05,
+		Body = C(170, 120, 75), Accent = C(120, 80, 50), Belly = C(205, 165, 120), Iris = C(60, 35, 20),
+		Extras = {"Crown"}},
+
+	{Id = "Pulpo", Name = "Pulpo Disco", Rarity = "Epico", Price = 10000, Income = 180, Chance = 9,
+		Kind = "Octo", Scale = 1,
+		Body = C(210, 80, 200), Accent = C(255, 170, 240), Belly = C(255, 200, 245), Iris = C(60, 220, 255),
+		Aura = {C(255, 120, 255), C(120, 220, 255)}, Light = true},
+
+	{Id = "Lobo", Name = "Lobo Galaxia", Rarity = "Epico", Price = 25000, Income = 400, Chance = 6,
+		Kind = "Quad", Ears = "Point", Tail = "Thin", Long = true, Scale = 1.2,
+		Body = C(45, 40, 110), Accent = C(150, 120, 255), Belly = C(95, 85, 180), Iris = C(120, 255, 255),
+		Extras = {"Spikes"}, Aura = {C(150, 120, 255), C(90, 200, 255)}, Light = true},
+
+	{Id = "Dragon", Name = "Dragón Cristal", Rarity = "Legendario", Price = 150000, Income = 2500, Chance = 3,
+		Kind = "Quad", Ears = "None", Tail = "Segments", Long = true, Scale = 1.4,
+		Body = C(70, 180, 220), Accent = C(190, 245, 255), Belly = C(180, 235, 245), Iris = C(255, 90, 140),
+		Extras = {"Horns", "Spikes", "Wings"}, Aura = {C(150, 240, 255), C(255, 255, 255)}, Light = true},
+
+	{Id = "Fenix", Name = "Fénix Solar", Rarity = "Mitico", Price = 1000000, Income = 15000, Chance = 1.2,
+		Kind = "Bird", Style = "Phoenix", Scale = 1.5,
+		Body = C(220, 50, 40), Accent = C(255, 160, 40), Belly = C(255, 210, 90), Iris = C(255, 240, 120),
+		Aura = {C(255, 170, 40), C(255, 60, 20)}, Light = true},
+}
+
+M.ById = {}
+for _, a in ipairs(M.Animals) do
+	M.ById[a.Id] = a
+end
+
+-- 1500 -> "1.5K", 2000000 -> "2M"
+function M.fmt(n)
+	local units = {{1e12, "T"}, {1e9, "B"}, {1e6, "M"}, {1e3, "K"}}
+	for _, u in ipairs(units) do
+		if n >= u[1] then
+			local v = n / u[1]
+			local s = string.format(v >= 100 and "%.0f" or "%.1f", v)
+			s = s:gsub("%.0$", "")
+			return s .. u[2]
+		end
+	end
+	return tostring(math.floor(n))
+end
+
+return M
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX4"><Properties><string name="Name">AnimalBuilder</string><ProtectedString name="Source"><![CDATA[-- AnimalBuilder (ModuleScript en ReplicatedStorage)
+-- Construye cada animal con muchas piezas (ojos con iris/pupila/brillo, párpados,
+-- orejas, colas segmentadas, alas, tentáculos, auras...). Las articulaciones son
+-- Welds con atributos "Anim"; el cliente las anima (ver AnimalClient).
+local CollectionService = game:GetService("CollectionService")
+local Data = require(script.Parent:WaitForChild("AnimalData"))
+
+local Builder = {}
+
+local PLASTIC = Enum.Material.SmoothPlastic
+local NEON = Enum.Material.Neon
+local WHITE = Color3.fromRGB(255, 255, 255)
+local BLACK = Color3.fromRGB(22, 20, 30)
+local PINK = Color3.fromRGB(255, 140, 165)
+local S = 1 -- escala del animal que se está construyendo
+
+local function V(x, y, z)
+	return Vector3.new(x, y, z)
+end
+
+local function has(list, v)
+	if not list then
+		return false
+	end
+	for _, x in ipairs(list) do
+		if x == v then
+			return true
+		end
+	end
+	return false
+end
+
+-- Crea una pieza soldada a "parent".
+-- cf    = posición/rotación de la articulación relativa al centro de parent
+-- o.Pivot = desplazamiento del centro de la pieza respecto a su articulación (en espacio de la pieza)
+-- o.Anim  = nombre de animación (se anima en el cliente)
+local function add(parent, name, shape, size, color, cf, o)
+	o = o or {}
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size * S
+	p.Color = color
+	p.Material = o.Material or PLASTIC
+	p.Transparency = o.Transparency or 0
+	p.Reflectance = o.Reflectance or 0
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.Massless = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if shape == "ball" then
+		local m = Instance.new("SpecialMesh")
+		m.MeshType = Enum.MeshType.Sphere
+		m.Parent = p
+	end
+	local pivot = (o.Pivot or V(0, 0, 0)) * S
+	local joint = CFrame.new(cf.Position * S) * (cf - cf.Position)
+	local w = Instance.new("Weld")
+	w.Name = name .. "_J"
+	w.Part0 = parent
+	w.Part1 = p
+	w.C0 = joint
+	w.C1 = CFrame.new(pivot)
+	if o.Anim then
+		w:SetAttribute("Anim", o.Anim)
+		w:SetAttribute("Phase", o.Phase or 0)
+		w:SetAttribute("Amp", o.Amp or 1)
+	end
+	p.CFrame = parent.CFrame * joint * CFrame.new(-pivot)
+	w.Parent = p
+	p.Parent = parent.Parent
+	return p
+end
+
+-- Ojo completo: globo, iris, pupila, brillo y párpado que parpadea
+local function eye(parent, sx, cf, w, h, d, bodyColor, irisColor)
+	local white = add(parent, "Eye", "ball", V(w, h, d), WHITE, cf)
+	local iris = add(white, "Iris", "ball", V(w * 0.66, h * 0.7, d * 0.5),
+		irisColor or Color3.fromRGB(70, 45, 30), CFrame.new(0, 0, -d * 0.34))
+	add(iris, "Pupil", "ball", V(w * 0.36, h * 0.4, d * 0.4), BLACK, CFrame.new(0, 0, -d * 0.08))
+	add(iris, "Shine", "ball", V(w * 0.2, w * 0.2, d * 0.25), WHITE,
+		CFrame.new(-sx * w * 0.1, h * 0.14, -d * 0.16), {Material = NEON})
+	add(white, "Lid", "ball", V(w * 1.1, h * 1.1, d * 1.2), bodyColor,
+		CFrame.new(0, 0, -d * 0.1), {Anim = "Blink", Transparency = 1})
+	return white
+end
+
+local function aura(part, colors, rate)
+	local pe = Instance.new("ParticleEmitter")
+	pe.Rate = rate or 8
+	pe.Lifetime = NumberRange.new(1, 2)
+	pe.Speed = NumberRange.new(1, 3)
+	pe.SpreadAngle = Vector2.new(180, 180)
+	pe.Acceleration = Vector3.new(0, 2, 0)
+	pe.LightEmission = 1
+	pe.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.5 * S),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	pe.Transparency = NumberSequence.new(0.1, 1)
+	pe.Color = ColorSequence.new(colors[1], colors[2] or colors[1])
+	pe.Parent = part
+end
+
+local function glow(part, color)
+	local l = Instance.new("PointLight")
+	l.Color = color
+	l.Range = 12
+	l.Brightness = 1.2
+	l.Parent = part
+end
+
+local function nameTag(root, def, height)
+	local R = Data.Rarities[def.Rarity]
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "Tag"
+	bb.Adornee = root
+	bb.Size = UDim2.fromOffset(190, 62)
+	bb.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 70
+	bb.LightInfluence = 0
+	bb.Parent = root
+	local function lbl(txt, y, h, color)
+		local t = Instance.new("TextLabel")
+		t.BackgroundTransparency = 1
+		t.Size = UDim2.new(1, 0, h, 0)
+		t.Position = UDim2.new(0, 0, y, 0)
+		t.Text = txt
+		t.TextScaled = true
+		t.Font = Enum.Font.GothamBold
+		t.TextColor3 = color
+		t.TextStrokeTransparency = 0.2
+		t.TextStrokeColor3 = Color3.new(0, 0, 0)
+		t.Parent = bb
+	end
+	lbl(def.Name, 0, 0.42, WHITE)
+	lbl(R.Name, 0.42, 0.28, R.Color)
+	lbl("$" .. Data.fmt(def.Income) .. "/s", 0.7, 0.3, Color3.fromRGB(120, 255, 140))
+end
+
+---------------------------------------------------------------- CUADRÚPEDOS
+local function buildQuad(root, def)
+	local c, a, bl = def.Body, def.Accent, def.Belly
+	local body = add(root, "Body", "ball", V(3.2, 2.8, 4.6), c, CFrame.new(0, 2.7, 0), {Anim = "Breathe"})
+	add(body, "Belly", "ball", V(2.5, 1.9, 3.6), bl, CFrame.new(0, -0.55, -0.1))
+
+	-- cabeza
+	local head = add(body, "Head", "ball", V(2.5, 2.2, 2.4), c, CFrame.new(0, 0.85, -2.25), {Anim = "Head"})
+	local sn = V(1.3, 1.0, 1.4)
+	if def.Blunt then
+		sn = V(1.7, 1.4, 1.4)
+	elseif def.Long then
+		sn = V(1.2, 0.95, 1.8)
+	end
+	local snout = add(head, "Snout", "ball", sn, bl, CFrame.new(0, -0.4, -1.0))
+	add(snout, "Nose", "ball", V(0.55, 0.4, 0.4), BLACK, CFrame.new(0, 0.2, -sn.Z * 0.45))
+	add(snout, "Mouth", "ball", V(0.9, 0.07, 0.2), BLACK, CFrame.new(0, -0.22, -sn.Z * 0.38))
+	for sx = -1, 1, 2 do
+		eye(head, sx, CFrame.new(sx * 0.7, 0.3, -0.85), 0.66, 0.78, 0.4, c, def.Iris)
+		add(head, "Cheek", "ball", V(0.5, 0.3, 0.2), PINK, CFrame.new(sx * 0.9, -0.35, -0.85), {Transparency = 0.4})
+	end
+
+	-- orejas
+	if def.Ears == "Point" then
+		for sx = -1, 1, 2 do
+			local e = add(head, "Ear", "ball", V(0.75, 1.5, 0.45), c,
+				CFrame.new(sx * 0.8, 0.8, 0.15) * CFrame.Angles(0, 0, -sx * 0.3),
+				{Pivot = V(0, -0.7, 0), Anim = "Ear", Phase = sx + 2, Amp = sx})
+			add(e, "EarIn", "ball", V(0.4, 1.0, 0.2), a, CFrame.new(0, 0.05, -0.12))
+		end
+	elseif def.Ears == "Round" then
+		for sx = -1, 1, 2 do
+			local e = add(head, "Ear", "ball", V(0.8, 0.8, 0.4), c, CFrame.new(sx * 0.95, 0.8, 0.2),
+				{Anim = "Ear", Phase = sx + 2, Amp = sx})
+			add(e, "EarIn", "ball", V(0.45, 0.45, 0.2), a, CFrame.new(0, 0, -0.1))
+		end
+	end
+
+	-- cola
+	local tl = def.Tail
+	if tl == "Fluffy" then
+		local t1 = add(body, "Tail", "ball", V(1.3, 1.3, 3.0), c, CFrame.new(0, 0.3, 2.1) * CFrame.Angles(-0.5, 0, 0),
+			{Pivot = V(0, 0, -1.3), Anim = "Tail"})
+		add(t1, "TailTip", "ball", V(1.0, 1.0, 1.1), a, CFrame.new(0, 0, 1.15))
+	elseif tl == "Stub" then
+		add(body, "Tail", "ball", V(0.7, 0.7, 0.8), a, CFrame.new(0, 0.4, 2.3), {Anim = "Tail", Amp = 0.5})
+	elseif tl == "Thin" or tl == "Segments" then
+		local seg = (tl == "Segments")
+		local n = seg and 4 or 3
+		local len = seg and 1.6 or 1.2
+		local th = seg and 1.2 or 0.75
+		local prev = body
+		local cfj = CFrame.new(0, 0.2, 2.1) * CFrame.Angles(-0.35, 0, 0)
+		for i = 1, n do
+			local k = 1 - (i - 1) * 0.18
+			local s1 = add(prev, "TailSeg", "ball", V(th * k, th * k, len * 1.25), c, cfj,
+				{Pivot = V(0, 0, -len * 0.55), Anim = "Tail", Phase = i * 0.7, Amp = 0.6})
+			if seg then
+				add(s1, "TailSpike", "block", V(0.3, 0.6, 0.3), a,
+					CFrame.new(0, th * k * 0.55, 0) * CFrame.Angles(0.5, 0.785, 0.5), {Material = NEON})
+			end
+			prev = s1
+			cfj = CFrame.new(0, 0, len * 0.6)
+		end
+		if not seg then
+			add(prev, "TailGlow", "ball", V(0.7, 0.7, 0.9), a, CFrame.new(0, 0, len * 0.6), {Material = NEON})
+		end
+	end
+
+	-- patas
+	for lx = -1, 1, 2 do
+		for lz = -1, 1, 2 do
+			local leg = add(body, "Leg", "ball", V(0.9, 2.0, 0.9), c, CFrame.new(lx * 0.95, -0.6, lz * 1.3),
+				{Pivot = V(0, 0.85, 0), Anim = "Leg", Phase = lx * lz * 1.6})
+			add(leg, "Paw", "ball", V(1.05, 0.5, 1.3), a, CFrame.new(0, -1.0, -0.15))
+		end
+	end
+
+	-- extras
+	if has(def.Extras, "Crown") then
+		local gold = Color3.fromRGB(255, 205, 60)
+		local ring = add(head, "Crown", "ball", V(1.5, 0.4, 1.4), gold, CFrame.new(0, 1.0, 0.05),
+			{Material = Enum.Material.Metal, Reflectance = 0.3})
+		for i = 0, 4 do
+			local ang = i / 5 * math.pi * 2
+			local sp = add(ring, "CrownSpike", "block", V(0.25, 0.65, 0.25), gold,
+				CFrame.new(math.cos(ang) * 0.6, 0.45, math.sin(ang) * 0.55), {Material = Enum.Material.Metal})
+			add(sp, "Jewel", "ball", V(0.25, 0.25, 0.25), Color3.fromRGB(255, 60, 90),
+				CFrame.new(0, 0.38, 0), {Material = NEON})
+		end
+	end
+	if has(def.Extras, "Horns") then
+		for sx = -1, 1, 2 do
+			add(head, "Horn", "ball", V(0.4, 1.6, 0.4), Color3.fromRGB(245, 238, 215),
+				CFrame.new(sx * 0.6, 0.85, 0.2) * CFrame.Angles(0.7, 0, -sx * 0.35), {Pivot = V(0, -0.7, 0)})
+		end
+	end
+	if has(def.Extras, "Spikes") then
+		for _, z in ipairs({-1.3, -0.45, 0.4, 1.25}) do
+			local k = 1 - math.abs(z) * 0.12
+			add(body, "Crystal", "block", V(0.5 * k, 1.1 * k, 0.5 * k), a,
+				CFrame.new(0, 1.3, z) * CFrame.Angles(0.5, 0.785, 0.5), {Material = NEON})
+		end
+	end
+	if has(def.Extras, "Wings") then
+		for sx = -1, 1, 2 do
+			local arm = add(body, "WingArm", "ball", V(2.6, 0.35, 0.45), c,
+				CFrame.new(sx * 1.2, 1.0, -0.4) * CFrame.Angles(0, 0, sx * 0.35),
+				{Pivot = V(-sx * 1.3, 0, 0), Anim = "Wing", Amp = sx})
+			add(arm, "Membrane", "ball", V(2.6, 0.1, 1.9), a, CFrame.new(0, 0, 0.9), {Transparency = 0.15})
+			local tip = add(arm, "WingTip", "ball", V(2.2, 0.3, 0.4), c,
+				CFrame.new(sx * 1.2, 0, 0) * CFrame.Angles(0, 0, sx * 0.2),
+				{Pivot = V(-sx * 1.1, 0, 0), Anim = "Wing", Phase = 0.7, Amp = sx})
+			add(tip, "Membrane", "ball", V(2.2, 0.1, 1.5), a, CFrame.new(0, 0, 0.75), {Transparency = 0.15})
+		end
+	end
+	if def.Aura then
+		aura(body, def.Aura, 10)
+	end
+	if def.Light and def.Aura then
+		glow(body, def.Aura[1])
+	end
+	return 5.2
+end
+
+---------------------------------------------------------------- AVES (pollito / fénix)
+local function buildBird(root, def)
+	local c, a, bl = def.Body, def.Accent, def.Belly
+	local phoenix = (def.Style == "Phoenix")
+	local body = add(root, "Body", "ball", V(2.8, 2.8, 2.6), c, CFrame.new(0, 2.4, 0), {Anim = "Breathe"})
+	add(body, "Belly", "ball", V(2.0, 1.9, 1.6), bl, CFrame.new(0, -0.4, -0.7))
+	local head = add(body, "Head", "ball", V(2.1, 2.0, 2.0), c, CFrame.new(0, 1.55, -0.6), {Anim = "Head"})
+	for sx = -1, 1, 2 do
+		eye(head, sx, CFrame.new(sx * 0.6, 0.15, -0.78), 0.55, 0.68, 0.36, c, def.Iris)
+		add(head, "Cheek", "ball", V(0.45, 0.28, 0.2), PINK, CFrame.new(sx * 0.8, -0.3, -0.7), {Transparency = 0.4})
+	end
+	local beak = add(head, "Beak", "ball", V(0.7, 0.4, 0.9), a, CFrame.new(0, -0.15, -1.0))
+	add(beak, "BeakLow", "ball", V(0.55, 0.2, 0.7), a:Lerp(BLACK, 0.2), CFrame.new(0, -0.18, 0.05))
+
+	-- cresta
+	local nCrest = phoenix and 4 or 3
+	for i = 1, nCrest do
+		local k = i - (nCrest + 1) / 2
+		add(head, "Crest", "ball", V(0.35, phoenix and 1.4 or 0.8, 0.35), phoenix and a or c,
+			CFrame.new(k * 0.35, 0.95, 0.1) * CFrame.Angles(0.3, 0, -k * 0.35),
+			{Pivot = V(0, -0.4, 0), Anim = "Ear", Phase = i, Material = phoenix and NEON or PLASTIC})
+	end
+
+	-- alas
+	for sx = -1, 1, 2 do
+		if phoenix then
+			local prev = body
+			local cfj = CFrame.new(sx * 1.3, 0.5, 0) * CFrame.Angles(0, 0, sx * 0.25)
+			for i = 1, 3 do
+				local seg = add(prev, "Wing", "ball", V(2.4 - (i - 1) * 0.3, 0.3, 1.8 - (i - 1) * 0.3),
+					(i % 2 == 1) and c or a, cfj,
+					{Pivot = V(-sx * 1.1, 0, 0), Anim = "Wing", Phase = (i - 1) * 0.5, Amp = sx,
+						Material = (i == 3) and NEON or PLASTIC})
+				add(seg, "Feather", "ball", V(1.9 - (i - 1) * 0.25, 0.08, 1.2), Color3.fromRGB(255, 215, 80),
+					CFrame.new(0, 0, 0.8), {Material = NEON, Transparency = 0.25})
+				prev = seg
+				cfj = CFrame.new(sx * 1.1, 0, 0.1) * CFrame.Angles(0, 0, sx * 0.1)
+			end
+		else
+			add(body, "Wing", "ball", V(1.4, 0.35, 1.1), c:Lerp(bl, 0.3),
+				CFrame.new(sx * 1.3, 0.1, 0.1) * CFrame.Angles(0, 0, -sx * 0.3),
+				{Pivot = V(-sx * 0.6, 0, 0), Anim = "Wing", Amp = sx * 0.5})
+		end
+	end
+
+	-- cola
+	if phoenix then
+		for i = -1, 1 do
+			local prev = body
+			local cfj = CFrame.new(i * 0.4, 0, 1.3) * CFrame.Angles(0.5 - math.abs(i) * 0.1, i * 0.35, 0)
+			for j = 1, 3 do
+				local seg = add(prev, "TailF", "ball", V(0.7 - (j - 1) * 0.15, 0.15, 1.7),
+					(j % 2 == 1) and a or Color3.fromRGB(255, 220, 80), cfj,
+					{Pivot = V(0, 0, -0.7), Anim = "Tail", Phase = j * 0.6 + i, Amp = 0.7, Material = NEON})
+				prev = seg
+				cfj = CFrame.new(0, 0, 0.8) * CFrame.Angles(0.15, 0, 0)
+			end
+		end
+	else
+		for i = -1, 1 do
+			add(body, "TailF", "ball", V(0.4, 0.15, 1.1), c, CFrame.new(i * 0.35, 0.3, 1.25) * CFrame.Angles(-0.6, i * 0.3, 0),
+				{Pivot = V(0, 0, -0.5), Anim = "Tail", Phase = i, Amp = 0.5})
+		end
+	end
+
+	-- patas
+	for sx = -1, 1, 2 do
+		local leg = add(body, "Leg", "ball", V(0.3, 1.2, 0.3), a, CFrame.new(sx * 0.6, -1.2, 0),
+			{Pivot = V(0, 0.55, 0), Anim = "Leg", Phase = sx})
+		add(leg, "Foot", "ball", V(0.8, 0.2, 1.0), a, CFrame.new(0, -0.6, -0.2))
+	end
+
+	if def.Aura then
+		aura(body, def.Aura, phoenix and 25 or 6)
+	end
+	if def.Light and def.Aura then
+		glow(body, def.Aura[1])
+	end
+	return 5.2
+end
+
+---------------------------------------------------------------- RANA
+local function buildFrog(root, def)
+	local c, a, bl = def.Body, def.Accent, def.Belly
+	local body = add(root, "Body", "ball", V(3.6, 2.3, 3.4), c, CFrame.new(0, 1.4, 0), {Anim = "Breathe"})
+	add(body, "Belly", "ball", V(2.8, 1.6, 2.6), bl, CFrame.new(0, -0.5, -0.25))
+	for sx = -1, 1, 2 do
+		local bump = add(body, "EyeBump", "ball", V(1.25, 1.25, 1.25), c, CFrame.new(sx * 1.0, 1.0, -0.9))
+		eye(bump, sx, CFrame.new(0, 0.15, -0.45), 0.95, 1.0, 0.5, c, def.Iris)
+		add(body, "Cheek", "ball", V(0.55, 0.35, 0.2), PINK, CFrame.new(sx * 1.25, -0.1, -1.1), {Transparency = 0.4})
+	end
+	add(body, "Mouth", "ball", V(1.8, 0.1, 0.3), BLACK, CFrame.new(0, 0.1, -1.62))
+	add(body, "Throat", "ball", V(1.5, 0.9, 1.0), bl, CFrame.new(0, -0.55, -1.4), {Anim = "Pulse"})
+	for _, p in ipairs({{-0.8, 1.05, 0.3}, {0.7, 1.1, 0.7}, {0, 1.1, -0.3}, {-0.3, 1.0, 1.1}}) do
+		add(body, "Spot", "ball", V(0.8, 0.2, 0.7), a, CFrame.new(p[1], p[2], p[3]))
+	end
+	for sx = -1, 1, 2 do
+		local th = add(body, "Thigh", "ball", V(1.3, 1.6, 2.3), c, CFrame.new(sx * 1.9, -0.5, 0.9),
+			{Anim = "Leg", Phase = sx})
+		add(th, "Foot", "ball", V(1.1, 0.25, 1.7), a, CFrame.new(0, -0.8, -0.7))
+		local fl = add(body, "ArmL", "ball", V(0.6, 1.2, 0.6), c, CFrame.new(sx * 1.1, -0.65, -1.0),
+			{Anim = "Leg", Phase = -sx})
+		add(fl, "Hand", "ball", V(0.9, 0.2, 1.1), a, CFrame.new(0, -0.65, -0.15))
+	end
+	if def.Aura then
+		aura(body, def.Aura, 6)
+	end
+	return 3.8
+end
+
+---------------------------------------------------------------- PULPO
+local function buildOcto(root, def)
+	local c, a, bl = def.Body, def.Accent, def.Belly
+	local head = add(root, "Body", "ball", V(3.4, 3.6, 3.2), c, CFrame.new(0, 3.6, 0), {Anim = "Breathe"})
+	for sx = -1, 1, 2 do
+		eye(head, sx, CFrame.new(sx * 0.85, -0.1, -1.25), 0.95, 1.1, 0.45, c, def.Iris)
+		add(head, "Cheek", "ball", V(0.6, 0.35, 0.2), PINK, CFrame.new(sx * 1.15, -0.5, -1.05), {Transparency = 0.4})
+	end
+	add(head, "Mouth", "ball", V(0.7, 0.3, 0.3), BLACK, CFrame.new(0, -0.75, -1.4))
+	-- bola disco + lunares que cambian de color
+	add(head, "DiscoBall", "ball", V(1.1, 1.1, 1.1), WHITE, CFrame.new(0, 1.85, 0),
+		{Material = NEON, Anim = "Rainbow", Phase = 0})
+	for i = 1, 6 do
+		local ang = i / 6 * math.pi * 2
+		add(head, "Spot", "ball", V(0.5, 0.5, 0.5), WHITE, CFrame.new(math.cos(ang) * 1.0, 1.4, math.sin(ang) * 0.95),
+			{Material = NEON, Anim = "Rainbow", Phase = i / 6})
+	end
+	-- 8 tentáculos de 3 segmentos
+	for i = 1, 8 do
+		local ang = i / 8 * math.pi * 2
+		local prev = head
+		local cfj = CFrame.new(math.cos(ang) * 1.1, -1.3, math.sin(ang) * 1.1)
+			* CFrame.Angles(0, -ang, 0) * CFrame.Angles(0, 0, 0.5)
+		local lens = {1.3, 1.2, 0.9}
+		local widths = {0.75, 0.6, 0.45}
+		for j = 1, 3 do
+			local L = lens[j]
+			local seg = add(prev, "Tentacle", "ball", V(widths[j], L, widths[j]), (j == 3) and a or c, cfj,
+				{Pivot = V(0, L / 2, 0), Anim = "Wave", Phase = ang + j * 0.8, Amp = 0.9 + j * 0.1})
+			if j == 1 then
+				add(seg, "Sucker", "ball", V(0.35, 0.35, 0.2), bl, CFrame.new(0, -0.1, -0.3))
+			end
+			prev = seg
+			cfj = CFrame.new(0, -L * 0.45, 0) * CFrame.Angles(0, 0, 0.35)
+		end
+		add(prev, "TentTip", "ball", V(0.5, 0.5, 0.5), PINK, CFrame.new(0, -0.4, 0), {Material = NEON})
+	end
+	if def.Aura then
+		aura(head, def.Aura, 10)
+	end
+	if def.Light and def.Aura then
+		glow(head, def.Aura[1])
+	end
+	return 6.6
+end
+
+---------------------------------------------------------------- API
+function Builder.Build(def)
+	S = def.Scale or 1
+	local model = Instance.new("Model")
+	model.Name = def.Id
+	local root = Instance.new("Part")
+	root.Name = "Root"
+	root.Size = Vector3.new(1, 1, 1)
+	root.Transparency = 1
+	root.CanCollide = false
+	root.CanTouch = false
+	root.CanQuery = false
+	root.Anchored = false
+	root.TopSurface = Enum.SurfaceType.Smooth
+	root.BottomSurface = Enum.SurfaceType.Smooth
+	root.Parent = model
+	model.PrimaryPart = root
+
+	local h = 6
+	if def.Kind == "Quad" then
+		h = buildQuad(root, def)
+	elseif def.Kind == "Bird" then
+		h = buildBird(root, def)
+	elseif def.Kind == "Frog" then
+		h = buildFrog(root, def)
+	else
+		h = buildOcto(root, def)
+	end
+	nameTag(root, def, h * S + 1)
+
+	model:SetAttribute("AnimalId", def.Id)
+	model:SetAttribute("S", S)
+	CollectionService:AddTag(model, "Animal")
+	return model
+end
+
+return Builder
+]]></ProtectedString></Properties></Item></Item>
+<Item class="ServerScriptService" referent="RBX7"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX6"><Properties><string name="Name">GameServer</string><ProtectedString name="Source"><![CDATA[-- GameServer (Script en ServerScriptService)
+-- Mapa, cinta transportadora, bases, compra, robo, bloqueo, ingresos y guardado.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local Lighting = game:GetService("Lighting")
+local CollectionService = game:GetService("CollectionService")
+local DataStoreService = game:GetService("DataStoreService")
+
+local Data = require(RS:WaitForChild("AnimalData"))
+local Builder = require(RS:WaitForChild("AnimalBuilder"))
+
+local Notify = Instance.new("RemoteEvent")
+Notify.Name = "Notify"
+Notify.Parent = RS
+
+local CFG = {
+	BeltHalf = 150,     -- la cinta va de z=-150 a z=150
+	BeltSpeed = 12,     -- studs por segundo
+	SpawnEvery = 3.2,   -- segundos entre animales
+	MaxOnBelt = 14,
+	LockTime = 30,
+	LockCooldown = 60,
+	StartCash = 300,
+}
+local BELT_TOP = 0.6
+local STORE_NAME = "StealAnimals_v1"
+
+local RED = Color3.fromRGB(255, 120, 120)
+local GREEN = Color3.fromRGB(120, 255, 150)
+local GOLD = Color3.fromRGB(255, 210, 80)
+local BLUE = Color3.fromRGB(120, 200, 255)
+
+local store
+pcall(function()
+	store = DataStoreService:GetDataStore(STORE_NAME)
+end)
+
+local State = {}  -- [player] = {Plot, Carry, CanSave, DiedConn}
+local Plots = {}
+local Belt = {}
+
+local onSteal, onLock
+
+---------------------------------------------------------------- utilidades
+local function notify(player, text, color)
+	if player and player.Parent then
+		Notify:FireClient(player, text, color or Color3.new(1, 1, 1))
+	end
+end
+
+local Map = Instance.new("Folder")
+Map.Name = "Map"
+Map.Parent = workspace
+
+local AnimalsFolder = Instance.new("Folder")
+AnimalsFolder.Name = "Animals"
+AnimalsFolder.Parent = workspace
+
+local function mk(name, size, pos, color, mat, props)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.Size = size
+	p.CFrame = (typeof(pos) == "CFrame") and pos or CFrame.new(pos)
+	p.Color = color
+	p.Material = mat or Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if props then
+		for k, v in pairs(props) do
+			p[k] = v
+		end
+	end
+	if not p.Parent then
+		p.Parent = Map
+	end
+	return p
+end
+
+local function signText(part, text, color, faces)
+	for _, face in ipairs(faces) do
+		local sg = Instance.new("SurfaceGui")
+		sg.Face = face
+		sg.CanvasSize = Vector2.new(1000, 120)
+		sg.LightInfluence = 0
+		sg.Parent = part
+		local t = Instance.new("TextLabel")
+		t.BackgroundTransparency = 1
+		t.Size = UDim2.new(1, 0, 1, 0)
+		t.Text = text
+		t.TextScaled = true
+		t.Font = Enum.Font.GothamBlack
+		t.TextColor3 = color
+		t.Parent = sg
+	end
+end
+
+---------------------------------------------------------------- ambiente
+Lighting.ClockTime = 17.6
+Lighting.Brightness = 2.4
+Lighting.Ambient = Color3.fromRGB(95, 85, 130)
+Lighting.OutdoorAmbient = Color3.fromRGB(120, 105, 150)
+
+local atm = Instance.new("Atmosphere")
+atm.Density = 0.3
+atm.Offset = 0.25
+atm.Color = Color3.fromRGB(255, 190, 160)
+atm.Decay = Color3.fromRGB(120, 80, 140)
+atm.Glare = 0.3
+atm.Haze = 1.2
+atm.Parent = Lighting
+
+local bloom = Instance.new("BloomEffect")
+bloom.Intensity = 0.6
+bloom.Size = 24
+bloom.Threshold = 1.1
+bloom.Parent = Lighting
+
+local cc = Instance.new("ColorCorrectionEffect")
+cc.Saturation = 0.2
+cc.Contrast = 0.1
+cc.Parent = Lighting
+
+local rays = Instance.new("SunRaysEffect")
+rays.Intensity = 0.15
+rays.Spread = 0.8
+rays.Parent = Lighting
+
+---------------------------------------------------------------- mundo
+local base = workspace:FindFirstChild("Baseplate")
+if not base then
+	base = Instance.new("Part")
+	base.Name = "Baseplate"
+	base.Parent = workspace
+end
+base.Anchored = true
+base.Size = Vector3.new(700, 2, 700)
+base.CFrame = CFrame.new(0, -1, 0)
+base.Color = Color3.fromRGB(76, 160, 92)
+base.Material = Enum.Material.Grass
+base.TopSurface = Enum.SurfaceType.Smooth
+
+-- cinta transportadora central
+mk("Belt", Vector3.new(16, 0.6, 300), Vector3.new(0, 0.3, 0), Color3.fromRGB(36, 34, 48))
+for _, sx in ipairs({-1, 1}) do
+	mk("Rail", Vector3.new(0.7, 1.0, 300), Vector3.new(sx * 8.35, 0.5, 0), Color3.fromRGB(0, 220, 255), Enum.Material.Neon)
+	mk("Walkway", Vector3.new(11.6, 0.4, 300), Vector3.new(sx * 14.5, 0.2, 0), Color3.fromRGB(150, 146, 165), Enum.Material.Concrete)
+end
+for z = -140, 140, 10 do
+	mk("Chevron", Vector3.new(7, 0.06, 0.8), Vector3.new(0, 0.63, z), Color3.fromRGB(255, 80, 200), Enum.Material.Neon)
+end
+
+-- máquina de animales (inicio)
+for _, sx in ipairs({-1, 1}) do
+	mk("MachinePillar", Vector3.new(3, 20, 3), Vector3.new(sx * 11, 10, -152), Color3.fromRGB(50, 44, 80), Enum.Material.Metal)
+	mk("MachineLight", Vector3.new(1, 18, 1), Vector3.new(sx * 9.2, 9.5, -152), Color3.fromRGB(255, 80, 200), Enum.Material.Neon)
+end
+local beam = mk("MachineBeam", Vector3.new(25, 4, 5), Vector3.new(0, 21, -152), Color3.fromRGB(35, 30, 60), Enum.Material.Metal)
+signText(beam, "ANIMAL MACHINE", Color3.fromRGB(255, 90, 210), {Enum.NormalId.Front, Enum.NormalId.Back})
+
+-- reciclador (final)
+for _, sx in ipairs({-1, 1}) do
+	mk("RecyclerPillar", Vector3.new(3, 14, 3), Vector3.new(sx * 11, 7, 152), Color3.fromRGB(70, 30, 40), Enum.Material.Metal)
+end
+local beam2 = mk("RecyclerBeam", Vector3.new(25, 4, 5), Vector3.new(0, 15, 152), Color3.fromRGB(60, 25, 35), Enum.Material.Metal)
+signText(beam2, "RECICLADOR", Color3.fromRGB(255, 90, 90), {Enum.NormalId.Front, Enum.NormalId.Back})
+mk("RecyclerGlow", Vector3.new(16, 0.3, 4), Vector3.new(0, 0.75, 148), Color3.fromRGB(255, 60, 60), Enum.Material.Neon)
+
+-- farolas
+for _, z in ipairs({-120, -60, 0, 60, 120}) do
+	for _, sx in ipairs({-1, 1}) do
+		mk("LampPole", Vector3.new(0.6, 12, 0.6), Vector3.new(sx * 9.8, 6, z), Color3.fromRGB(60, 55, 80), Enum.Material.Metal)
+		local bulb = mk("LampBulb", Vector3.new(2.2, 2.2, 2.2), Vector3.new(sx * 9.8, 12.5, z), Color3.fromRGB(255, 220, 150),
+			Enum.Material.Neon, {Shape = Enum.PartType.Ball})
+		local l = Instance.new("PointLight")
+		l.Range = 28
+		l.Brightness = 1.2
+		l.Color = Color3.fromRGB(255, 210, 150)
+		l.Parent = bulb
+	end
+end
+
+-- árboles de colores
+local rng = Random.new(7)
+local leafColors = {Color3.fromRGB(70, 170, 90), Color3.fromRGB(255, 160, 200), Color3.fromRGB(120, 200, 110), Color3.fromRGB(255, 190, 90)}
+local placed = 0
+while placed < 70 do
+	local x = rng:NextNumber(-330, 330)
+	local z = rng:NextNumber(-330, 330)
+	if not (math.abs(x) < 90 and math.abs(z) < 175) then
+		placed = placed + 1
+		local h = rng:NextNumber(6, 10)
+		mk("Trunk", Vector3.new(1.6, h, 1.6), Vector3.new(x, h / 2, z), Color3.fromRGB(110, 75, 50), Enum.Material.Wood)
+		local lc = leafColors[rng:NextInteger(1, #leafColors)]
+		local r1 = rng:NextNumber(8, 11)
+		mk("Leaves", Vector3.new(r1, r1, r1), Vector3.new(x, h + r1 * 0.35, z), lc, Enum.Material.Grass, {Shape = Enum.PartType.Ball})
+		mk("Leaves", Vector3.new(r1 * 0.7, r1 * 0.7, r1 * 0.7), Vector3.new(x + 2, h + r1 * 0.75, z + 1), lc, Enum.Material.Grass, {Shape = Enum.PartType.Ball})
+	end
+end
+
+---------------------------------------------------------------- helpers de bases
+local function freeSlot(plot)
+	for _, s in ipairs(plot.Slots) do
+		if not s.Id then
+			return s
+		end
+	end
+	return nil
+end
+
+local function plotIncome(plot)
+	local sum = 0
+	for _, s in ipairs(plot.Slots) do
+		if s.Id then
+			sum = sum + Data.ById[s.Id].Income
+		end
+	end
+	return sum
+end
+
+local function inPlot(plot, pos, margin)
+	margin = margin or 0
+	local c = plot.Center
+	return math.abs(pos.X - c.X) <= 20 + margin and math.abs(pos.Z - c.Z) <= 31 + margin and pos.Y < 22
+end
+
+local function refreshSlot(plot, slot)
+	local def = slot.Id and Data.ById[slot.Id] or nil
+	if def then
+		slot.Plate.Color = Data.Rarities[def.Rarity].Color
+		slot.Prompt.ObjectText = def.Name
+	else
+		slot.Plate.Color = Color3.fromRGB(110, 110, 130)
+		slot.Prompt.ObjectText = "Espacio vacío"
+	end
+	slot.Prompt:SetAttribute("HasAnimal", def ~= nil)
+	slot.Prompt:SetAttribute("OwnerId", plot.Owner and plot.Owner.UserId or 0)
+	slot.Prompt:SetAttribute("Locked", plot.Locked)
+end
+
+local function updateSign(plot)
+	local l = plot.SignLabel
+	if not plot.Owner then
+		l.Text = "Base libre"
+		l.TextColor3 = Color3.fromRGB(200, 200, 210)
+	else
+		local t = "Base de " .. plot.Owner.DisplayName
+		if plot.Locked then
+			t = t .. "  🔒 " .. math.max(0, math.ceil(plot.LockUntil - os.clock())) .. "s"
+		end
+		l.Text = t
+		l.TextColor3 = plot.Color
+	end
+end
+
+local function refreshPlot(plot)
+	for _, s in ipairs(plot.Slots) do
+		refreshSlot(plot, s)
+	end
+	plot.LockPrompt:SetAttribute("OwnerId", plot.Owner and plot.Owner.UserId or 0)
+	plot.LockPrompt:SetAttribute("Locked", plot.Locked)
+	updateSign(plot)
+end
+
+-- coloca un animal (nuevo o existente) en un espacio
+local function putAnimal(plot, slot, def, model)
+	model = model or Builder.Build(def)
+	slot.Id = def.Id
+	slot.Animal = model
+	local root = model.PrimaryPart
+	for _, d in ipairs(root:GetChildren()) do
+		if d:IsA("ProximityPrompt") or d:IsA("LinearVelocity") or d.Name == "BeltAtt" or d.Name == "CarryWeld" then
+			d:Destroy()
+		end
+	end
+	root.Anchored = true
+	model.Parent = AnimalsFolder
+	model:PivotTo(slot.StandCF)
+	refreshSlot(plot, slot)
+end
+
+---------------------------------------------------------------- construcción de bases
+local PLOT_ROWS = {-105, -35, 35, 105}
+
+local function buildPlot(i)
+	local side = (i <= 4) and -1 or 1       -- -1 izquierda, 1 derecha
+	local z = PLOT_ROWS[((i - 1) % 4) + 1]
+	local cx = side * 40
+	local yaw = (side < 0) and -math.pi / 2 or math.pi / 2   -- mirar hacia la cinta
+	local col = Color3.fromHSV((i - 1) / 8, 0.55, 0.95)
+
+	local folder = Instance.new("Folder")
+	folder.Name = "Plot" .. i
+	folder.Parent = Map
+
+	local plot = {
+		Index = i, Side = side, Color = col,
+		Center = Vector3.new(cx, 1, z),
+		Slots = {}, Locked = false, LockUntil = 0, CooldownUntil = 0,
+	}
+	plot.SpawnCF = CFrame.new(cx - side * 15, 4, z) * CFrame.Angles(0, yaw, 0)
+
+	mk("Floor", Vector3.new(40, 1, 62), Vector3.new(cx, 0.5, z), Color3.fromRGB(58, 52, 78), Enum.Material.Concrete, {Parent = folder})
+	mk("EdgeA", Vector3.new(40, 0.2, 0.6), Vector3.new(cx, 1.05, z - 30.7), col, Enum.Material.Neon, {Parent = folder})
+	mk("EdgeB", Vector3.new(40, 0.2, 0.6), Vector3.new(cx, 1.05, z + 30.7), col, Enum.Material.Neon, {Parent = folder})
+	mk("EdgeC", Vector3.new(0.6, 0.2, 62), Vector3.new(cx - 19.7, 1.05, z), col, Enum.Material.Neon, {Parent = folder})
+	mk("EdgeD", Vector3.new(0.6, 0.2, 62), Vector3.new(cx + 19.7, 1.05, z), col, Enum.Material.Neon, {Parent = folder})
+
+	-- 8 espacios
+	local n = 0
+	for _, dz in ipairs({-21, -7, 7, 21}) do
+		for _, dx in ipairs({-9, 9}) do
+			n = n + 1
+			local px, pz = cx + dx, z + dz
+			local pad = mk("Pad" .. n, Vector3.new(9, 0.4, 9), Vector3.new(px, 1.2, pz), Color3.fromRGB(40, 38, 56), nil, {Parent = folder})
+			local plate = mk("Plate", Vector3.new(7.4, 0.12, 7.4), Vector3.new(px, 1.46, pz), Color3.fromRGB(110, 110, 130),
+				Enum.Material.Neon, {Parent = folder})
+			local pr = Instance.new("ProximityPrompt")
+			pr.Name = "StealPrompt"
+			pr.ActionText = "Robar"
+			pr.ObjectText = "Espacio vacío"
+			pr.HoldDuration = 1.2
+			pr.MaxActivationDistance = 9
+			pr.RequiresLineOfSight = false
+			pr.KeyboardKeyCode = Enum.KeyCode.E
+			pr:SetAttribute("HasAnimal", false)
+			pr:SetAttribute("OwnerId", 0)
+			pr:SetAttribute("Locked", false)
+			pr.Parent = pad
+			CollectionService:AddTag(pr, "StealPrompt")
+			local slot = {
+				Index = n, Pad = pad, Plate = plate, Prompt = pr, Animal = nil, Id = nil,
+				StandCF = CFrame.new(px, 1.52, pz) * CFrame.Angles(0, yaw, 0),
+			}
+			plot.Slots[n] = slot
+			pr.Triggered:Connect(function(player)
+				onSteal(player, plot, slot)
+			end)
+		end
+	end
+
+	-- escudo (se ve al bloquear la base)
+	plot.Shield = {}
+	local function wall(name, size, pos)
+		local w = mk(name, size, pos, col, Enum.Material.ForceField,
+			{Parent = folder, Transparency = 1, CanCollide = false, CanQuery = false, CanTouch = false})
+		table.insert(plot.Shield, w)
+	end
+	wall("ShieldA", Vector3.new(40, 14, 0.5), Vector3.new(cx, 8, z - 31))
+	wall("ShieldB", Vector3.new(40, 14, 0.5), Vector3.new(cx, 8, z + 31))
+	wall("ShieldC", Vector3.new(0.5, 14, 62), Vector3.new(cx - 20, 8, z))
+	wall("ShieldD", Vector3.new(0.5, 14, 62), Vector3.new(cx + 20, 8, z))
+
+	-- cartel
+	local signPart = mk("Sign", Vector3.new(1, 1, 1), Vector3.new(cx - side * 20, 12, z), col, nil,
+		{Parent = folder, Transparency = 1, CanCollide = false, CanQuery = false})
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromOffset(280, 60)
+	bb.AlwaysOnTop = true
+	bb.MaxDistance = 150
+	bb.Adornee = signPart
+	bb.Parent = signPart
+	local lab = Instance.new("TextLabel")
+	lab.BackgroundTransparency = 1
+	lab.Size = UDim2.new(1, 0, 1, 0)
+	lab.TextScaled = true
+	lab.Font = Enum.Font.GothamBlack
+	lab.TextStrokeTransparency = 0.3
+	lab.Text = "Base libre"
+	lab.TextColor3 = col
+	lab.Parent = bb
+	plot.SignLabel = lab
+
+	-- botón de bloqueo
+	local lockPad = mk("LockPad", Vector3.new(4, 0.4, 4), Vector3.new(cx - side * 16, 1.2, z - 26),
+		Color3.fromRGB(255, 70, 90), Enum.Material.Neon, {Parent = folder})
+	local lp = Instance.new("ProximityPrompt")
+	lp.Name = "LockPrompt"
+	lp.ActionText = "Bloquear base " .. CFG.LockTime .. "s"
+	lp.ObjectText = "Escudo"
+	lp.HoldDuration = 0.4
+	lp.MaxActivationDistance = 8
+	lp.RequiresLineOfSight = false
+	lp:SetAttribute("OwnerId", 0)
+	lp:SetAttribute("Locked", false)
+	lp.Parent = lockPad
+	CollectionService:AddTag(lp, "LockPrompt")
+	plot.LockPrompt = lp
+	lp.Triggered:Connect(function(player)
+		onLock(player, plot)
+	end)
+
+	return plot
+end
+
+for i = 1, 8 do
+	Plots[i] = buildPlot(i)
+end
+
+---------------------------------------------------------------- cinta de animales
+local function pickAnimal()
+	local total = 0
+	for _, a in ipairs(Data.Animals) do
+		total = total + a.Chance
+	end
+	local r = math.random() * total
+	for _, a in ipairs(Data.Animals) do
+		r = r - a.Chance
+		if r <= 0 then
+			return a
+		end
+	end
+	return Data.Animals[1]
+end
+
+local function removeFromBelt(entry)
+	for i, e in ipairs(Belt) do
+		if e == entry then
+			table.remove(Belt, i)
+			break
+		end
+	end
+end
+
+local function onBuy(player, entry)
+	if entry.Taken then
+		return
+	end
+	local st = State[player]
+	if not st or not st.Plot then
+		return
+	end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local root = entry.Model.PrimaryPart
+	if not hrp or not root or (hrp.Position - root.Position).Magnitude > 30 then
+		return
+	end
+	local slot = freeSlot(st.Plot)
+	if not slot then
+		notify(player, "Tu base está llena", RED)
+		return
+	end
+	local cash = player.leaderstats.Cash
+	if cash.Value < entry.Def.Price then
+		notify(player, "No te alcanza el dinero ($" .. Data.fmt(entry.Def.Price) .. ")", RED)
+		return
+	end
+	entry.Taken = true
+	cash.Value = cash.Value - entry.Def.Price
+	removeFromBelt(entry)
+	putAnimal(st.Plot, slot, entry.Def, entry.Model)
+	notify(player, "¡Compraste a " .. entry.Def.Name .. "!", GREEN)
+end
+
+local function spawnAnimal()
+	local def = pickAnimal()
+	local model = Builder.Build(def)
+	local root = model.PrimaryPart
+	model:PivotTo(CFrame.new(0, BELT_TOP, -CFG.BeltHalf + 4) * CFrame.Angles(0, math.pi, 0))
+	model.Parent = AnimalsFolder
+
+	local att = Instance.new("Attachment")
+	att.Name = "BeltAtt"
+	att.Parent = root
+	local lv = Instance.new("LinearVelocity")
+	lv.Name = "BeltVel"
+	lv.Attachment0 = att
+	lv.MaxForce = 1e8
+	lv.VelocityConstraintMode = Enum.VelocityConstraintMode.Vector
+	lv.RelativeTo = Enum.ActuatorRelativeTo.World
+	lv.VectorVelocity = Vector3.new(0, 0, CFG.BeltSpeed)
+	lv.Parent = root
+	pcall(function()
+		root:SetNetworkOwner(nil)
+	end)
+
+	local entry = {Model = model, Def = def, Taken = false}
+	local pr = Instance.new("ProximityPrompt")
+	pr.ActionText = "Comprar"
+	pr.ObjectText = def.Name .. " · $" .. Data.fmt(def.Price)
+	pr.HoldDuration = 0.35
+	pr.MaxActivationDistance = 14
+	pr.RequiresLineOfSight = false
+	pr.KeyboardKeyCode = Enum.KeyCode.E
+	pr.Parent = root
+	pr.Triggered:Connect(function(player)
+		onBuy(player, entry)
+	end)
+	table.insert(Belt, entry)
+end
+
+task.spawn(function()
+	while true do
+		task.wait(CFG.SpawnEvery)
+		if #Players:GetPlayers() > 0 and #Belt < CFG.MaxOnBelt then
+			spawnAnimal()
+		end
+	end
+end)
+
+-- reciclador: elimina lo que llega al final
+task.spawn(function()
+	while true do
+		task.wait(0.3)
+		for i = #Belt, 1, -1 do
+			local e = Belt[i]
+			local root = e.Model.Parent and e.Model.PrimaryPart or nil
+			if not root or root.Position.Z > CFG.BeltHalf - 3 or root.Position.Y < -20 then
+				e.Taken = true
+				e.Model:Destroy()
+				table.remove(Belt, i)
+			end
+		end
+	end
+end)
+
+---------------------------------------------------------------- robo y bloqueo
+local function returnCarry(player)
+	local st = State[player]
+	if not st or not st.Carry then
+		return
+	end
+	local c = st.Carry
+	st.Carry = nil
+	if st.DiedConn then
+		st.DiedConn:Disconnect()
+		st.DiedConn = nil
+	end
+	local fromPlot = c.FromPlot
+	local target = (not c.FromSlot.Id) and c.FromSlot or freeSlot(fromPlot)
+	if c.Owner and fromPlot.Owner == c.Owner and target then
+		putAnimal(fromPlot, target, c.Def, c.Model)
+		notify(c.Owner, "¡Recuperaste a " .. c.Def.Name .. "!", GREEN)
+	else
+		c.Model:Destroy()
+	end
+end
+
+onSteal = function(player, plot, slot)
+	local st = State[player]
+	if not st or not st.Plot then
+		return
+	end
+	if plot.Owner == nil or plot.Owner == player then
+		return
+	end
+	if not slot.Id or not slot.Animal then
+		return
+	end
+	if plot.Locked then
+		notify(player, "¡Base bloqueada!", RED)
+		return
+	end
+	if st.Carry then
+		notify(player, "Ya llevas un animal", RED)
+		return
+	end
+	if not freeSlot(st.Plot) then
+		notify(player, "Tu base está llena", RED)
+		return
+	end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not hrp or not hum or hum.Health <= 0 then
+		return
+	end
+	if (hrp.Position - slot.Pad.Position).Magnitude > 20 then
+		return
+	end
+
+	local model = slot.Animal
+	local def = Data.ById[slot.Id]
+	local owner = plot.Owner
+	slot.Animal = nil
+	slot.Id = nil
+	refreshSlot(plot, slot)
+
+	local root = model.PrimaryPart
+	root.Anchored = false
+	model:PivotTo(hrp.CFrame * CFrame.new(0, 3.4, 0))
+	local w = Instance.new("Weld")
+	w.Name = "CarryWeld"
+	w.Part0 = hrp
+	w.Part1 = root
+	w.C0 = CFrame.new(0, 3.4, 0)
+	w.Parent = root
+
+	st.Carry = {Model = model, Def = def, FromPlot = plot, FromSlot = slot, Owner = owner}
+	st.DiedConn = hum.Died:Connect(function()
+		returnCarry(player)
+	end)
+	notify(player, "¡Robaste a " .. def.Name .. "! Llévalo a tu base", GREEN)
+	notify(owner, player.DisplayName .. " te robó a " .. def.Name .. "!", RED)
+end
+
+local function deposit(player)
+	local st = State[player]
+	local c = st and st.Carry
+	if not c then
+		return
+	end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not hrp or not inPlot(st.Plot, hrp.Position, 1) then
+		return
+	end
+	local slot = freeSlot(st.Plot)
+	if not slot then
+		return
+	end
+	st.Carry = nil
+	if st.DiedConn then
+		st.DiedConn:Disconnect()
+		st.DiedConn = nil
+	end
+	putAnimal(st.Plot, slot, c.Def, c.Model)
+	notify(player, "¡" .. c.Def.Name .. " ya es tuyo!", GOLD)
+end
+
+onLock = function(player, plot)
+	if plot.Owner ~= player or plot.Locked then
+		return
+	end
+	local now = os.clock()
+	if now < plot.CooldownUntil then
+		notify(player, "Espera " .. math.ceil(plot.CooldownUntil - now) .. "s para volver a bloquear", RED)
+		return
+	end
+	plot.Locked = true
+	plot.LockUntil = now + CFG.LockTime
+	plot.CooldownUntil = now + CFG.LockCooldown
+	for _, w in ipairs(plot.Shield) do
+		w.Transparency = 0
+	end
+	refreshPlot(plot)
+	notify(player, "Base bloqueada " .. CFG.LockTime .. "s", BLUE)
+end
+
+local function unlockPlot(plot)
+	plot.Locked = false
+	for _, w in ipairs(plot.Shield) do
+		w.Transparency = 1
+	end
+	refreshPlot(plot)
+end
+
+-- bucle principal: desbloqueo, expulsión de intrusos, carteles y depósito de animales robados
+task.spawn(function()
+	while true do
+		task.wait(0.25)
+		local now = os.clock()
+		for _, plot in ipairs(Plots) do
+			if plot.Locked then
+				if now >= plot.LockUntil then
+					unlockPlot(plot)
+				else
+					for _, p in ipairs(Players:GetPlayers()) do
+						if p ~= plot.Owner and p.Character then
+							local hrp = p.Character:FindFirstChild("HumanoidRootPart")
+							if hrp and inPlot(plot, hrp.Position, 1) then
+								hrp.CFrame = CFrame.new(plot.Center.X - plot.Side * 27, 4, plot.Center.Z)
+								notify(p, "¡Base bloqueada!", RED)
+							end
+						end
+					end
+				end
+			end
+			updateSign(plot)
+		end
+		for player, _ in pairs(State) do
+			deposit(player)
+		end
+	end
+end)
+
+---------------------------------------------------------------- ingresos
+task.spawn(function()
+	while true do
+		task.wait(1)
+		for player, st in pairs(State) do
+			local ls = player:FindFirstChild("leaderstats")
+			local cash = ls and ls:FindFirstChild("Cash")
+			if st.Plot and cash then
+				local inc = plotIncome(st.Plot)
+				player:SetAttribute("Income", inc)
+				if inc > 0 then
+					cash.Value = cash.Value + inc
+				end
+			end
+		end
+	end
+end)
+
+---------------------------------------------------------------- jugadores y guardado
+local function save(player)
+	local st = State[player]
+	if not st or not st.CanSave or not store then
+		return
+	end
+	local ls = player:FindFirstChild("leaderstats")
+	local cash = ls and ls:FindFirstChild("Cash")
+	if not cash then
+		return
+	end
+	local slots = {}
+	for i, s in ipairs(st.Plot.Slots) do
+		slots[i] = s.Id or ""
+	end
+	local ok, err = pcall(function()
+		store:SetAsync("p_" .. player.UserId, {cash = cash.Value, slots = slots})
+	end)
+	if not ok then
+		warn("No se pudo guardar: " .. tostring(err))
+	end
+end
+
+local function setupPlayer(player)
+	local plot
+	for _, p in ipairs(Plots) do
+		if not p.Owner then
+			plot = p
+			break
+		end
+	end
+	if not plot then
+		player:Kick("Servidor lleno (máximo 8 jugadores).")
+		return
+	end
+
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	local cash = Instance.new("NumberValue")
+	cash.Name = "Cash"
+	cash.Value = CFG.StartCash
+	cash.Parent = ls
+	ls.Parent = player
+
+	local st = {Plot = plot, Carry = nil, CanSave = false}
+	State[player] = st
+	plot.Owner = player
+
+	-- cargar progreso (solo funciona con el juego publicado y API Services activado)
+	if store then
+		local ok, saved = pcall(function()
+			return store:GetAsync("p_" .. player.UserId)
+		end)
+		if ok then
+			st.CanSave = true
+			if saved then
+				cash.Value = saved.cash or cash.Value
+				for i, id in ipairs(saved.slots or {}) do
+					local def = Data.ById[id]
+					local slot = plot.Slots[i]
+					if def and slot and not slot.Id then
+						putAnimal(plot, slot, def)
+					end
+				end
+			end
+		else
+			warn("DataStore no disponible (¿juego sin publicar?): no se guardará el progreso.")
+		end
+	end
+	refreshPlot(plot)
+
+	local function onChar(char)
+		local hrp = char:WaitForChild("HumanoidRootPart", 10)
+		if hrp then
+			task.wait()
+			char:PivotTo(plot.SpawnCF)
+		end
+	end
+	player.CharacterAdded:Connect(onChar)
+	if player.Character then
+		task.spawn(onChar, player.Character)
+	end
+end
+
+Players.PlayerAdded:Connect(setupPlayer)
+for _, p in ipairs(Players:GetPlayers()) do
+	task.spawn(setupPlayer, p)
+end
+
+Players.PlayerRemoving:Connect(function(player)
+	local st = State[player]
+	if not st then
+		return
+	end
+	returnCarry(player)
+	save(player)
+	local plot = st.Plot
+	for _, s in ipairs(plot.Slots) do
+		if s.Animal then
+			s.Animal:Destroy()
+		end
+		s.Animal = nil
+		s.Id = nil
+	end
+	plot.Owner = nil
+	if plot.Locked then
+		unlockPlot(plot)
+	end
+	refreshPlot(plot)
+	State[player] = nil
+end)
+
+game:BindToClose(function()
+	for _, p in ipairs(Players:GetPlayers()) do
+		save(p)
+	end
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(90)
+		for _, p in ipairs(Players:GetPlayers()) do
+			save(p)
+		end
+	end
+end)
+
+print("Steal an Animal: listo.")
+]]></ProtectedString></Properties></Item></Item>
+<Item class="StarterPlayer" referent="RBX10"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX9"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX8"><Properties><string name="Name">AnimalClient</string><ProtectedString name="Source"><![CDATA[-- AnimalClient (LocalScript en StarterPlayer > StarterPlayerScripts)
+-- Anima a los animales (respirar, parpadear, mover cola/orejas/alas/tentáculos),
+-- muestra el HUD de dinero y las notificaciones.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local CollectionService = game:GetService("CollectionService")
+local TweenService = game:GetService("TweenService")
+
+local Data = require(RS:WaitForChild("AnimalData"))
+local lp = Players.LocalPlayer
+local cam = workspace.CurrentCamera
+
+---------------------------------------------------------------- animación
+local animals = {}
+
+local function setup(model)
+	task.wait(0.25)
+	if not model.Parent then
+		return
+	end
+	local root = model:FindFirstChild("Root")
+	if not root then
+		return
+	end
+	local list = {}
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("Weld") then
+			local an = d:GetAttribute("Anim")
+			if an and d.Part1 then
+				table.insert(list, {
+					w = d, base = d.C0, an = an,
+					ph = d:GetAttribute("Phase") or 0,
+					amp = d:GetAttribute("Amp") or 1,
+					part = d.Part1, size = d.Part1.Size,
+				})
+			end
+		end
+	end
+	animals[model] = {
+		root = root, list = list,
+		off = math.random() * 20,
+		blinkP = 3 + math.random() * 2.5,
+		s = model:GetAttribute("S") or 1,
+	}
+	model.Destroying:Connect(function()
+		animals[model] = nil
+	end)
+end
+
+for _, m in ipairs(CollectionService:GetTagged("Animal")) do
+	task.spawn(setup, m)
+end
+CollectionService:GetInstanceAddedSignal("Animal"):Connect(function(m)
+	task.spawn(setup, m)
+end)
+
+RunService.RenderStepped:Connect(function()
+	local t = os.clock()
+	local cpos = cam.CFrame.Position
+	for model, a in pairs(animals) do
+		local root = a.root
+		if root.Parent and (root.Position - cpos).Magnitude < 120 then
+			local tt = t + a.off
+			local cyc = tt % a.blinkP
+			local bk = 0
+			if cyc < 0.22 then
+				bk = math.sin(cyc / 0.22 * math.pi)
+			end
+			for i = 1, #a.list do
+				local e = a.list[i]
+				local an, ph, amp = e.an, e.ph, e.amp
+				if an == "Breathe" then
+					e.w.C0 = e.base * CFrame.new(0, math.sin(tt * 2.2 + ph) * 0.07 * a.s, 0)
+				elseif an == "Head" then
+					e.w.C0 = e.base * CFrame.Angles(math.sin(tt * 1.3 + ph) * 0.06, math.sin(tt * 0.8 + ph) * 0.22, math.sin(tt * 0.6) * 0.04)
+				elseif an == "Ear" then
+					local tw = math.max(0, math.sin(tt * 1.1 + ph * 2)) ^ 10
+					e.w.C0 = e.base * CFrame.Angles(0, 0, tw * 0.5 * amp + math.sin(tt * 2 + ph) * 0.05)
+				elseif an == "Tail" then
+					e.w.C0 = e.base * CFrame.Angles(0, math.sin(tt * 4 + ph) * 0.4 * amp, 0)
+				elseif an == "Wave" then
+					e.w.C0 = e.base * CFrame.Angles(math.sin(tt * 2.4 + ph) * 0.28 * amp, 0, math.cos(tt * 2.4 + ph) * 0.28 * amp)
+				elseif an == "Wing" then
+					e.w.C0 = e.base * CFrame.Angles(0, 0, math.sin(tt * 4 + ph) * 0.55 * amp)
+				elseif an == "Leg" then
+					e.w.C0 = e.base * CFrame.Angles(math.sin(tt * 2 + ph) * 0.1, 0, 0)
+				elseif an == "Pulse" then
+					e.part.Size = e.size * (1 + (math.sin(tt * 3 + ph) * 0.5 + 0.5) * 0.35)
+				elseif an == "Rainbow" then
+					e.part.Color = Color3.fromHSV((tt * 0.25 + ph) % 1, 0.75, 1)
+				elseif an == "Blink" then
+					if bk > 0.05 then
+						e.part.Transparency = 0
+						e.part.Size = Vector3.new(e.size.X, math.max(0.02, e.size.Y * bk), e.size.Z)
+					else
+						e.part.Transparency = 1
+					end
+				end
+			end
+		end
+	end
+end)
+
+---------------------------------------------------------------- prompts visibles solo cuando corresponde
+task.spawn(function()
+	while true do
+		for _, p in ipairs(CollectionService:GetTagged("StealPrompt")) do
+			local ok = p:GetAttribute("HasAnimal") and not p:GetAttribute("Locked")
+				and p:GetAttribute("OwnerId") ~= lp.UserId
+			p.Enabled = ok and true or false
+		end
+		for _, p in ipairs(CollectionService:GetTagged("LockPrompt")) do
+			p.Enabled = (p:GetAttribute("OwnerId") == lp.UserId) and not p:GetAttribute("Locked")
+		end
+		task.wait(0.2)
+	end
+end)
+
+---------------------------------------------------------------- HUD
+local gui = Instance.new("ScreenGui")
+gui.Name = "StealHUD"
+gui.ResetOnSpawn = false
+gui.Parent = lp:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(190, 64)
+frame.Position = UDim2.new(0, 12, 0, 70)
+frame.BackgroundColor3 = Color3.fromRGB(20, 16, 34)
+frame.BackgroundTransparency = 0.2
+frame.Parent = gui
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(120, 255, 170)
+stroke.Thickness = 2
+stroke.Parent = frame
+
+local cashLabel = Instance.new("TextLabel")
+cashLabel.BackgroundTransparency = 1
+cashLabel.Size = UDim2.new(1, -16, 0.58, 0)
+cashLabel.Position = UDim2.new(0, 8, 0, 2)
+cashLabel.TextXAlignment = Enum.TextXAlignment.Left
+cashLabel.TextScaled = true
+cashLabel.Font = Enum.Font.GothamBlack
+cashLabel.TextColor3 = Color3.fromRGB(120, 255, 150)
+cashLabel.Text = "$0"
+cashLabel.Parent = frame
+
+local incLabel = Instance.new("TextLabel")
+incLabel.BackgroundTransparency = 1
+incLabel.Size = UDim2.new(1, -16, 0.34, 0)
+incLabel.Position = UDim2.new(0, 8, 0.62, 0)
+incLabel.TextXAlignment = Enum.TextXAlignment.Left
+incLabel.TextScaled = true
+incLabel.Font = Enum.Font.GothamBold
+incLabel.TextColor3 = Color3.fromRGB(255, 220, 120)
+incLabel.Text = "+$0/s"
+incLabel.Parent = frame
+
+task.spawn(function()
+	local ls = lp:WaitForChild("leaderstats", 30)
+	local cash = ls and ls:WaitForChild("Cash", 30)
+	if cash then
+		cashLabel.Text = "$" .. Data.fmt(cash.Value)
+		cash.Changed:Connect(function()
+			cashLabel.Text = "$" .. Data.fmt(cash.Value)
+		end)
+	end
+end)
+local function updInc()
+	incLabel.Text = "+$" .. Data.fmt(lp:GetAttribute("Income") or 0) .. "/s"
+end
+lp:GetAttributeChangedSignal("Income"):Connect(updInc)
+updInc()
+
+---------------------------------------------------------------- notificaciones
+local current
+RS:WaitForChild("Notify").OnClientEvent:Connect(function(text, color)
+	if current then
+		current:Destroy()
+	end
+	local l = Instance.new("TextLabel")
+	l.AnchorPoint = Vector2.new(0.5, 0)
+	l.Position = UDim2.new(0.5, 0, 0, 20)
+	l.Size = UDim2.new(0.8, 0, 0, 44)
+	l.BackgroundColor3 = Color3.fromRGB(20, 16, 34)
+	l.BackgroundTransparency = 1
+	l.TextTransparency = 1
+	l.TextScaled = true
+	l.Font = Enum.Font.GothamBold
+	l.TextColor3 = color or Color3.new(1, 1, 1)
+	l.Text = text
+	l.Parent = gui
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 10)
+	c.Parent = l
+	local lim = Instance.new("UISizeConstraint")
+	lim.MaxSize = Vector2.new(460, 44)
+	lim.Parent = l
+	current = l
+	TweenService:Create(l, TweenInfo.new(0.25), {BackgroundTransparency = 0.15, TextTransparency = 0}):Play()
+	task.delay(2.6, function()
+		if l.Parent then
+			local tw = TweenService:Create(l, TweenInfo.new(0.35), {BackgroundTransparency = 1, TextTransparency = 1})
+			tw:Play()
+			tw.Completed:Wait()
+			l:Destroy()
+		end
+	end)
+end)
+]]></ProtectedString></Properties></Item></Item></Item>
+</roblox>
