@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<roblox version="4" xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Item class="Workspace" referent="d7744bde30e4434eb31734774b3ad576"><Properties><string name="Name">Workspace</string></Properties></Item><Item class="ReplicatedStorage" referent="94df88c13eff4d5f83944a44261d2327"><Properties><string name="Name">ReplicatedStorage</string></Properties></Item><Item class="ServerScriptService" referent="6851f3540aa14633a8a5cca210dc1cf8"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="ceb57d8f93dc4e46bfc49ec2ee8af26b"><Properties><string name="Name">SAA_Server</string><ProtectedString name="Source"><![CDATA[
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local InsertService = game:GetService("InsertService")
+local RunService = game:GetService("RunService")
+
+local ADMIN_ID = 8412936674
+local MAP_ID = 75358592285828
+local remote = Instance.new("RemoteEvent")
+remote.Name = "SAA_Remote"
+remote.Parent = RS
+
+local animals = {
+ {"Capybara",100,"Common",Color3.fromRGB(145,105,72)},
+ {"Conejo",250,"Common",Color3.fromRGB(225,210,190)},
+ {"Zorro",700,"Rare",Color3.fromRGB(220,115,40)},
+ {"Pingüino",1800,"Rare",Color3.fromRGB(45,55,75)},
+ {"Tigre",5000,"Epic",Color3.fromRGB(240,145,30)},
+ {"Dragón",15000,"Legendary",Color3.fromRGB(90,190,110)},
+ {"Unicornio",50000,"Mythic",Color3.fromRGB(240,120,210)},
+ {"Fénix",150000,"Mythic",Color3.fromRGB(255,85,35)},
+ {"León Cósmico",500000,"Secret",Color3.fromRGB(120,90,255)},
+ {"Dios Animal",2000000,"Secret",Color3.fromRGB(255,220,70)}
+}
+local mutations = {
+ {"Normal",1,Color3.fromRGB(255,255,255)},
+ {"Oro",2,Color3.fromRGB(255,205,40)},
+ {"Diamante",3,Color3.fromRGB(80,225,255)},
+ {"Neón",4,Color3.fromRGB(255,60,220)},
+ {"Lava",5,Color3.fromRGB(255,80,20)},
+ {"Galaxia",8,Color3.fromRGB(125,75,255)},
+ {"Arcoíris",10,Color3.fromRGB(255,80,180)}
+}
+local trails = {"Ninguno","Fuego","Electricidad","Arcoíris","Galaxia"}
+local owned = {}
+local bases = {}
+local function part(parent,name,size,cf,color,material)
+ local p=Instance.new("Part"); p.Name=name; p.Size=size; p.CFrame=cf; p.Anchored=true
+ p.Color=color or Color3.fromRGB(80,180,90); p.Material=material or Enum.Material.SmoothPlastic
+ p.TopSurface=Enum.SurfaceType.Smooth; p.BottomSurface=Enum.SurfaceType.Smooth; p.Parent=parent; return p
+end
+local function makeMap()
+ local ok,asset=pcall(function() return InsertService:LoadAsset(MAP_ID) end)
+ if ok and asset then asset.Name="StealABrainrotMap_Imported"; asset.Parent=workspace end
+ local map=Instance.new("Folder",workspace); map.Name="STEAL_A_ANIMALS_MAP"
+ part(map,"Ground",Vector3.new(240,2,180),CFrame.new(0,-1,0),Color3.fromRGB(65,160,75),Enum.Material.Grass)
+ part(map,"Conveyor",Vector3.new(150,1,16),CFrame.new(0,1,0),Color3.fromRGB(190,45,55),Enum.Material.Neon)
+ for i=1,6 do
+  local x=(i-3.5)*34
+  local base=Instance.new("Model",map); base.Name="Base_"..i
+  local floor=part(base,"Floor",Vector3.new(28,1,25),CFrame.new(x,1,48),Color3.fromRGB(70,115,220))
+  local sign=part(base,"Sign",Vector3.new(10,5,1),CFrame.new(x,5,34),Color3.fromRGB(255,220,70))
+  local gui=Instance.new("BillboardGui",sign); gui.Size=UDim2.fromOffset(180,45); gui.AlwaysOnTop=true
+  local t=Instance.new("TextLabel",gui); t.Size=UDim2.fromScale(1,1); t.BackgroundTransparency=1; t.Text="BASE LIBRE"; t.TextScaled=true; t.TextColor3=Color3.new(1,1,1)
+  bases[i]={model=base,owner=nil,spawn=CFrame.new(x,2,48),sign=t}
+ end
+ for i=1,14 do
+  part(map,"LaneStripe",Vector3.new(1,0.2,16),CFrame.new(-70+i*10,1.62,0),Color3.fromRGB(255,255,255),Enum.Material.Neon)
+ end
+end
+makeMap()
+
+local function makeAnimal(name, rarity, color, mutation, owner, position, cost)
+ local model=Instance.new("Model"); model.Name=name.." ["..mutation[1].."]"
+ local root=part(model,"Root",Vector3.new(2.4,2,3),position,color)
+ root.Transparency=1; root.CanCollide=false
+ local body=part(model,"Body",Vector3.new(3,2.1,4),position,color)
+ body.Shape=Enum.PartType.Block
+ local head=part(model,"Head",Vector3.new(2,1.8,1.8),position*CFrame.new(0,1.1,-2),color)
+ local eyeColor=Color3.fromRGB(15,15,20)
+ for _,x in ipairs({-0.55,0.55}) do
+  part(model,"Eye",Vector3.new(.22,.22,.12),head.CFrame*CFrame.new(x,.25,-.92),eyeColor,Enum.Material.Neon)
+ end
+ for i=1,4 do
+  local x=(i%2==0 and 1 or -1)*.85
+  local z=(i<=2 and -1 or 1)*1.25
+  part(model,"Leg",Vector3.new(.55,1.1,.65),position*CFrame.new(x,-1.25,z),color)
+ end
+ for i=1,2 do part(model,"Ear",Vector3.new(.45,.9,.45),head.CFrame*CFrame.new(i==1 and -.65 or .65,1,0),color) end
+ model.PrimaryPart=root
+ local glow=part(model,"MutationGlow",Vector3.new(3.2,.15,4.2),position*CFrame.new(0,-1.05,0),mutation[3],Enum.Material.Neon)
+ glow.Transparency=.25; glow.CanCollide=false
+ local a0=Instance.new("Attachment",body); a0.Position=Vector3.new(0,0,1.8)
+ local a1=Instance.new("Attachment",body); a1.Position=Vector3.new(0,0,-1.8)
+ local tr=Instance.new("Trail",body); tr.Attachment0=a0; tr.Attachment1=a1; tr.Lifetime=.5
+ tr.Color=ColorSequence.new(mutation[3]); tr.Enabled=mutation[1]~="Normal"
+ model.Parent=workspace
+ local prompt=Instance.new("ProximityPrompt",root); prompt.ActionText=owner and "Robar" or "Comprar"; prompt.ObjectText=name.." • "..mutation[1]; prompt.HoldDuration=.4; prompt.MaxActivationDistance=12
+ prompt.Triggered:Connect(function(player)
+  local stats=player:FindFirstChild("leaderstats"); if not stats then return end
+  if owner and owner~=player then
+   if stats.CASH.Value>=cost then
+    stats.CASH.Value-=cost; local old=owner:FindFirstChild("leaderstats")
+    if old then old.CASH.Value+=math.floor(cost*.5) end
+    owner=nil; prompt.ActionText="Comprar"; model:SetAttribute("OwnerUserId",0)
+   else return end
+  elseif not owner then
+   if stats.CASH.Value<cost then return end
+   stats.CASH.Value-=cost; owner=player; prompt.ActionText="Colocar"; model:SetAttribute("OwnerUserId",player.UserId)
+  else
+   local b=player:GetAttribute("BaseIndex"); if b and bases[b] then model:PivotTo(bases[b].spawn*CFrame.new(math.random(-8,8),2,math.random(-7,7))) end
+   return
+  end
+  local b=owner and owner:GetAttribute("BaseIndex")
+  if b and bases[b] then model:PivotTo(bases[b].spawn*CFrame.new(math.random(-8,8),2,math.random(-7,7))) end
+ end)
+ model:SetAttribute("OwnerUserId",owner and owner.UserId or 0)
+ model:SetAttribute("Income",math.max(1,math.floor(cost/100*mutation[2])))
+ task.spawn(function()
+  local baseCF=position
+  local t=0
+  while model.Parent do
+   local dt=RunService.Heartbeat:Wait(); t+=dt
+   if model.PrimaryPart then
+    local cf=model:GetPivot()
+    model:PivotTo(CFrame.new(cf.Position.X, (owner and 3 or 3)+math.sin(t*3)*.35, cf.Position.Z)*CFrame.Angles(0,math.sin(t*1.5)*.12,0))
+   end
+  end
+ end)
+ return model
+end
+
+local function chooseMutation()
+ local r=math.random(1,100)
+ if r>99 then return mutations[7] elseif r>96 then return mutations[6] elseif r>91 then return mutations[5] elseif r>83 then return mutations[4] elseif r>70 then return mutations[3] elseif r>50 then return mutations[2] end
+ return mutations[1]
+end
+local function spawnAnimal()
+ local a=animals[math.random(1,#animals)]; local m=chooseMutation()
+ makeAnimal(a[1],a[3],m[3],m,nil,CFrame.new(math.random(-65,65),3,0),a[2]*m[2])
+end
+for i=1,8 do task.delay(i*1.5,spawnAnimal) end
+task.spawn(function() while true do task.wait(3); spawnAnimal() end end)
+
+Players.PlayerAdded:Connect(function(player)
+ local stats=Instance.new("Folder",player); stats.Name="leaderstats"
+ local cash=Instance.new("IntValue",stats); cash.Name="CASH"; cash.Value=1500
+ local reb=Instance.new("IntValue",stats); reb.Name="REBIRTHS"; reb.Value=0
+ for i,b in ipairs(bases) do if not b.owner then b.owner=player; player:SetAttribute("BaseIndex",i); b.sign.Text=player.Name.."'S BASE"; break end end
+ task.spawn(function()
+  while player.Parent do task.wait(1)
+   local income=0
+   for _,obj in ipairs(workspace:GetChildren()) do
+    if obj:IsA("Model") and obj:GetAttribute("OwnerUserId")==player.UserId then income+=obj:GetAttribute("Income") or 0 end
+   end
+   cash.Value+=income
+  end
+ end)
+end)
+Players.PlayerRemoving:Connect(function(player)
+ local i=player:GetAttribute("BaseIndex"); if i and bases[i] then bases[i].owner=nil; bases[i].sign.Text="BASE LIBRE" end
+end)
+
+remote.OnServerEvent:Connect(function(player,action,arg)
+ if action=="Index" then
+  local list={}; for _,a in ipairs(animals) do table.insert(list,{a[1],a[2],a[3]}) end
+  remote:FireClient(player,"IndexData",list)
+ elseif action=="Rebirth" then
+  local s=player.leaderstats; local needed=100000*(s.REBIRTHS.Value+1)
+  if s.CASH.Value>=needed then s.CASH.Value=0; s.REBIRTHS.Value+=1; player:SetAttribute("RebirthBoost",s.REBIRTHS.Value); remote:FireClient(player,"Message","¡REBIRTH completado! Ingresos x"..(s.REBIRTHS.Value+1)) else remote:FireClient(player,"Message","Necesitas "..needed.." CASH") end
+ elseif action=="Trail" then
+  player:SetAttribute("SelectedTrail",tostring(arg))
+  remote:FireClient(player,"Message","Trail seleccionado: "..tostring(arg))
+ elseif action=="Admin" and player.UserId==ADMIN_ID then
+  if type(arg)~="table" then return end
+  local target=Players:FindFirstChild(arg.target or player.Name) or player
+  if arg.command=="Cash" then target.leaderstats.CASH.Value=math.max(0,tonumber(arg.amount) or 0)
+  elseif arg.command=="Spawn" then
+   local a=animals[math.clamp(tonumber(arg.animal) or 1,1,#animals)]
+   makeAnimal(a[1],a[3],Color3.fromRGB(255,255,255),mutations[1],nil,CFrame.new(0,3,0),a[2])
+  elseif arg.command=="Kick" and target~=player then target:Kick("Expulsado por administrador")
+  end
+  remote:FireClient(player,"Message","Comando ADMIN ejecutado")
+ end
+end)
+]]></ProtectedString></Properties></Item></Item><Item class="StarterPlayer" referent="2455f4d2ae374112ba98f28bc31cebd7"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="b9dd775f51ff40de9527604f4a39498c"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="e503631361ee4996b398ae756095fd59"><Properties><string name="Name">SAA_Client</string><ProtectedString name="Source"><![CDATA[
+local player=game.Players.LocalPlayer
+local RS=game:GetService("ReplicatedStorage")
+local remote=RS:WaitForChild("SAA_Remote")
+local gui=Instance.new("ScreenGui"); gui.Name="STEAL_A_ANIMALS_GUI"; gui.ResetOnSpawn=false; gui.Parent=player:WaitForChild("PlayerGui")
+local function make(class,props,parent) local o=Instance.new(class); for k,v in pairs(props) do o[k]=v end; o.Parent=parent; return o end
+local function panel(title)
+ local f=make("Frame",{Size=UDim2.fromOffset(340,330),Position=UDim2.new(.5,-170,.5,-165),BackgroundColor3=Color3.fromRGB(25,28,40),Visible=false},gui)
+ make("UICorner",{CornerRadius=UDim.new(0,14)},f)
+ make("TextLabel",{Size=UDim2.new(1,0,0,42),BackgroundColor3=Color3.fromRGB(150,40,65),Text=title,TextColor3=Color3.new(1,1,1),TextScaled=true,Font=Enum.Font.GothamBlack},f)
+ return f
+end
+local index=panel("🐾 ANIMAL INDEX")
+local rebirth=panel("♻ REBIRTH")
+local admin=panel("⚡ ADMIN PANEL")
+local msg=make("TextLabel",{Size=UDim2.fromOffset(400,36),Position=UDim2.new(.5,-200,0,15),BackgroundColor3=Color3.fromRGB(25,28,40),Text="",TextColor3=Color3.new(1,1,1),TextScaled=true,Visible=false},gui)
+local function button(parent,text,y,callback)
+ local b=make("TextButton",{Size=UDim2.new(1,-24,0,42),Position=UDim2.fromOffset(12,y),BackgroundColor3=Color3.fromRGB(65,115,210),Text=text,TextColor3=Color3.new(1,1,1),TextScaled=true,Font=Enum.Font.GothamBold},parent)
+ make("UICorner",{CornerRadius=UDim.new(0,8)},b); b.MouseButton1Click:Connect(callback); return b
+end
+local function closeOthers(open) for _,p in ipairs({index,rebirth,admin}) do p.Visible=(p==open and not p.Visible) end end
+local bar=make("Frame",{Size=UDim2.fromOffset(390,52),Position=UDim2.new(.5,-195,1,-68),BackgroundTransparency=1},gui)
+for i,v in ipairs({{"INDEX",index},{"REBIRTH",rebirth},{"TRAILS",nil},{"ADMIN",admin}}) do
+ local b=make("TextButton",{Size=UDim2.fromOffset(90,46),Position=UDim2.fromOffset((i-1)*98,0),BackgroundColor3=Color3.fromRGB(40,45,65),Text=v[1],TextColor3=Color3.new(1,1,1),TextScaled=true,Font=Enum.Font.GothamBold},bar)
+ b.MouseButton1Click:Connect(function()
+  if v[1]=="TRAILS" then remote:FireServer("Trail","Arcoíris") else closeOthers(v[2]); if v[1]=="INDEX" then remote:FireServer("Index") end end
+ end)
+end
+button(rebirth,"RENACER (100.000 CASH)",65,function() remote:FireServer("Rebirth") end)
+button(rebirth,"CERRAR",270,function() rebirth.Visible=false end)
+button(admin,"DARTE 1.000.000 CASH",65,function() remote:FireServer("Admin",{command="Cash",amount=1000000}) end)
+button(admin,"SPAWN ANIMAL",115,function() remote:FireServer("Admin",{command="Spawn",animal=10}) end)
+button(admin,"CERRAR",270,function() admin.Visible=false end)
+remote.OnClientEvent:Connect(function(action,data)
+ if action=="Message" then msg.Text=tostring(data); msg.Visible=true; task.delay(3,function() msg.Visible=false end)
+ elseif action=="IndexData" then
+  for _,c in ipairs(index:GetChildren()) do if c:IsA("TextLabel") and c.Name=="Entry" then c:Destroy() end end
+  for i,a in ipairs(data) do
+   make("TextLabel",{Name="Entry",Size=UDim2.new(1,-20,0,24),Position=UDim2.fromOffset(10,45+i*25),BackgroundTransparency=1,Text=a[1].."  •  "..a[3].."  •  "..a[2].." CASH",TextColor3=Color3.new(1,1,1),TextScaled=true,Font=Enum.Font.Gotham},index)
+  end
+ end
+end)
+if player.UserId==8412936674 then
+ admin.Visible=false
+end
+]]></ProtectedString></Properties></Item></Item></Item>
+</roblox>
