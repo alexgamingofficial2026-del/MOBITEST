@@ -1,0 +1,350 @@
+<?xml version='1.0' encoding='utf-8'?>
+<roblox version="4">
+  <Item class="DataModel" referent="RBX19bdaaf4f8fa4ae3">
+    <Properties>
+      <string name="Name">Game</string>
+    </Properties>
+    <Item class="ServerScriptService" referent="RBXee08ab2445264825">
+      <Properties>
+        <string name="Name">ServerScriptService</string>
+      </Properties>
+      <Item class="Script" referent="RBX94ac2efe0b814cbe">
+        <Properties>
+          <string name="Name">StealAnimals_Server</string>
+          <ProtectedString name="Source">
+-- STEAL A ANIMALS | Server systems + world builder
+-- Admin is restricted to UserId 8412936674. Enable Studio API Services for persistent leaderboard.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local DataStoreService = game:GetService("DataStoreService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+local ADMIN_USER_ID = 8412936674
+local STARTING_CASH = 500
+local incomeStore = DataStoreService:GetOrderedDataStore("SAA_GlobalCashPerSecond_v1")
+local remotes = Instance.new("Folder"); remotes.Name = "SAA_Remotes"; remotes.Parent = ReplicatedStorage
+local action = Instance.new("RemoteEvent"); action.Name = "Action"; action.Parent = remotes
+local notify = Instance.new("RemoteEvent"); notify.Name = "Notify"; notify.Parent = remotes
+local sync = Instance.new("RemoteFunction"); sync.Name = "GetData"; sync.Parent = remotes
+
+local function part(parent, name, size, cf, color, material, shape)
+    local p = Instance.new("Part"); p.Name=name; p.Size=size; p.CFrame=cf; p.Anchored=true
+    p.Color=color; p.Material=material or Enum.Material.SmoothPlastic; p.TopSurface=Enum.SurfaceType.Smooth; p.BottomSurface=Enum.SurfaceType.Smooth
+    if shape then p.Shape=shape end
+    p.Parent=parent; return p
+end
+local function neon(parent, name, size, cf, color)
+    local p=part(parent,name,size,cf,color,Enum.Material.Neon); p.CanCollide=false; return p
+end
+local function label(partObj, text, color, size)
+    local gui=Instance.new("BillboardGui"); gui.Size=UDim2.fromOffset(360,70); gui.StudsOffset=Vector3.new(0,3.2,0); gui.AlwaysOnTop=true; gui.Parent=partObj
+    local t=Instance.new("TextLabel"); t.Size=UDim2.fromScale(1,1); t.BackgroundTransparency=1; t.Text=text; t.TextColor3=color; t.TextStrokeTransparency=.25
+    t.Font=Enum.Font.GothamBlack; t.TextScaled=true; t.Parent=gui
+end
+local world=workspace:FindFirstChild("StealAnimalsWorld") or Instance.new("Folder"); world.Name="StealAnimalsWorld"; world.Parent=workspace
+world:ClearAllChildren()
+local bases=Instance.new("Folder"); bases.Name="Bases"; bases.Parent=world
+local animalsFolder=Instance.new("Folder"); animalsFolder.Name="RunwayAnimals"; animalsFolder.Parent=world
+
+-- Premium plaza, runway, borders and lighting
+local ground=part(world,"Neon Plaza",Vector3.new(300,2,230),CFrame.new(0,-1,0),Color3.fromRGB(20,25,48),Enum.Material.Slate)
+local runway=part(world,"Animal Runway",Vector3.new(22,1,145),CFrame.new(0,.1,0),Color3.fromRGB(42,48,76),Enum.Material.Glass)
+for z=-68,68,17 do
+    neon(world,"Runway lane light",Vector3.new(.35,.15,12),CFrame.new(-10.8,.72,z),Color3.fromRGB(0,225,255))
+    neon(world,"Runway lane light",Vector3.new(.35,.15,12),CFrame.new(10.8,.72,z),Color3.fromRGB(255,70,190))
+end
+for x=-1,1,2 do
+    part(world,"Runway rail",Vector3.new(1,3,150),CFrame.new(x*13,1.5,0),Color3.fromRGB(30,40,65),Enum.Material.Metal)
+end
+local spawnPad=part(world,"Animal Spawn Portal",Vector3.new(18,1,12),CFrame.new(0,.8,-69),Color3.fromRGB(80,30,130),Enum.Material.Neon)
+label(spawnPad,"✨ ANIMAL PORTAL ✨",Color3.fromRGB(255,255,255),28)
+local finish=part(world,"Runway Arrival",Vector3.new(18,1,12),CFrame.new(0,.8,69),Color3.fromRGB(0,120,110),Enum.Material.Neon)
+label(finish,"CLAIM YOUR ANIMAL",Color3.fromRGB(255,255,255),28)
+
+-- Side shop on the right, with display pedestals
+local shop=part(world,"ITEM SHOP",Vector3.new(30,1,24),CFrame.new(48,.2,6),Color3.fromRGB(45,28,75),Enum.Material.Marble)
+label(shop,"🛒 ITEM SHOP",Color3.fromRGB(255,220,90),30)
+for i=1,3 do
+    local x=37+i*7
+    local ped=part(world,"Item pedestal",Vector3.new(5,2,5),CFrame.new(x,1.7,6),Color3.fromRGB(35,45,75),Enum.Material.Metal)
+    neon(world,"Pedestal glow",Vector3.new(5.2,.18,5.2),CFrame.new(x,2.75,6),Color3.fromRGB(0,220,255))
+    label(ped,({"SPEED","LUCK","MAGNET"})[i],Color3.fromRGB(255,255,255),20)
+end
+-- Global leaderboard beside animal portal
+local board=part(world,"Global Money Per Second Board",Vector3.new(2,15,20),CFrame.new(-25,8,-57)*CFrame.Angles(0,math.rad(90),0),Color3.fromRGB(15,22,42),Enum.Material.Metal)
+local sg=Instance.new("SurfaceGui"); sg.Face=Enum.NormalId.Front; sg.CanvasSize=Vector2.new(900,1200); sg.Parent=board
+local frame=Instance.new("Frame"); frame.Size=UDim2.fromScale(1,1); frame.BackgroundColor3=Color3.fromRGB(13,20,42); frame.Parent=sg
+local title=Instance.new("TextLabel"); title.Size=UDim2.new(1,0,.15,0); title.BackgroundTransparency=1; title.Text="🌍 GLOBAL CASH / SEC"; title.TextColor3=Color3.fromRGB(90,240,255); title.Font=Enum.Font.GothamBlack; title.TextScaled=true; title.Parent=frame
+local list=Instance.new("TextLabel"); list.Name="Entries"; list.Position=UDim2.new(0,.04,.17,0); list.Size=UDim2.new(.92,.0,.8,0); list.BackgroundTransparency=1; list.Text="Loading global rankings..."; list.TextColor3=Color3.new(1,1,1); list.Font=Enum.Font.GothamBold; list.TextScaled=true; list.TextYAlignment=Enum.TextYAlignment.Top; list.Parent=frame
+
+-- Bases behind the plaza, arranged symmetrically
+local baseSlots={}
+for i=1,8 do
+    local row=math.floor((i-1)/4); local col=(i-1)%4
+    local x=-105+col*70; local z= row==0 and 93 or -93
+    local model=Instance.new("Model"); model.Name="Base_"..i; model.Parent=bases
+    local floor=part(model,"Base Floor",Vector3.new(48,1,35),CFrame.new(x,.1,z),Color3.fromRGB(33,43,72),Enum.Material.Marble)
+    local accent=neon(model,"Base Accent",Vector3.new(48,.25,1),CFrame.new(x,.75,z-17),i%2==0 and Color3.fromRGB(255,75,180) or Color3.fromRGB(0,220,255))
+    local sign=part(model,"Base Sign",Vector3.new(12,5,1),CFrame.new(x,4,z-16),Color3.fromRGB(25,30,55),Enum.Material.Metal)
+    label(sign,"PLAYER BASE "..i,Color3.fromRGB(255,255,255),18)
+    local pad=part(model,"Owner Spawn",Vector3.new(8,1,8),CFrame.new(x,1,z+9),Color3.fromRGB(0,150,150),Enum.Material.Neon)
+    baseSlots[i]={model=model, owner=nil, pad=pad, x=x,z=z}
+end
+
+-- Animal templates and animated runway parade
+local species={
+ {name="Cosmic Cat",rarity="COMMON",income=8,color=Color3.fromRGB(255,180,90),price=100},
+ {name="Frost Fox",rarity="RARE",income=25,color=Color3.fromRGB(130,220,255),price=450},
+ {name="Neon Axolotl",rarity="EPIC",income=75,color=Color3.fromRGB(255,100,190),price=1400},
+ {name="Golden Dragon",rarity="LEGENDARY",income=250,color=Color3.fromRGB(255,205,55),price=6000},
+ {name="Void Phoenix",rarity="MYTHIC",income=900,color=Color3.fromRGB(170,100,255),price=25000},
+}
+local function makeAnimal(spec, z)
+    local m=Instance.new("Model"); m.Name=spec.name; m.Parent=animalsFolder
+    local root=part(m,"HumanoidRootPart",Vector3.new(2,2,2),CFrame.new(0,2,z),spec.color,Enum.Material.SmoothPlastic); root.Transparency=1; root.CanCollide=false
+    local body=part(m,"Body",Vector3.new(4,2.5,3),CFrame.new(0,2.5,z),spec.color,Enum.Material.SmoothPlastic,Enum.PartType.Ball); body.CanCollide=false
+    local head=part(m,"Head",Vector3.new(2.5,2.3,2.2),CFrame.new(0,4,z-1.6),spec.color,Enum.Material.SmoothPlastic,Enum.PartType.Ball); head.CanCollide=false
+    for s=-1,1,2 do
+        local ear=part(m,"Ear",Vector3.new(.8,1.5,.7),CFrame.new(s*.8,5.1,z-1.7),spec.color,Enum.Material.SmoothPlastic); ear.CanCollide=false
+        local eye=neon(m,"Eye",Vector3.new(.35,.35,.2),CFrame.new(s*.55,4.2,z-2.65),Color3.fromRGB(255,255,255))
+        local leg=part(m,"Leg",Vector3.new(.75,1.2,.8),CFrame.new(s*1.1,1.1,z-.3),spec.color,Enum.Material.SmoothPlastic); leg.CanCollide=false
+        local paw=neon(m,"Paw glow",Vector3.new(.8,.15,.8),CFrame.new(s*1.1,.55,z-.3),Color3.fromRGB(0,255,220))
+    end
+    local tail=part(m,"Tail",Vector3.new(.8,2.8,.8),CFrame.new(0,2.8,z+1.7)*CFrame.Angles(math.rad(35),0,0),spec.color,Enum.Material.SmoothPlastic,Enum.PartType.Ball); tail.CanCollide=false
+    local aura=neon(m,"Aura",Vector3.new(5.5,.12,5.5),CFrame.new(0,.75,z),spec.color); aura.Transparency=.25; aura.Shape=Enum.PartType.Cylinder
+    label(head,spec.name.."  •  "..spec.rarity.."  •  +$"..spec.income.."/s",Color3.fromRGB(255,255,255),18)
+    m.PrimaryPart=root
+    return m
+end
+local active={}
+local function spawnAnimal()
+    local spec=species[math.random(1,#species)]
+    local z=-55
+    local m=makeAnimal(spec,z)
+    active[m]={spec=spec, z=z, claimed=false}
+    task.spawn(function()
+        local start=os.clock()
+        local original={}
+        for _,p in ipairs(m:GetDescendants()) do
+            if p:IsA("BasePart") then original[p]=p.CFrame end
+        end
+        while m.Parent and active[m] and not active[m].claimed do
+            local elapsed=os.clock()-start
+            local nz=-55+math.min(elapsed*5,110)
+            local bob=math.sin(elapsed*4)*.35
+            local offset=CFrame.new(0,bob,nz-z)
+            for p,baseCF in pairs(original) do
+                if p.Parent then p.CFrame=offset*baseCF end
+            end
+            active[m].z=nz
+            if nz&gt;=55 then break end
+            task.wait(.04)
+        end
+        if m.Parent and active[m] and not active[m].claimed then m:Destroy(); active[m]=nil end
+    end)
+end
+task.spawn(function() while true do spawnAnimal(); task.wait(7) end end)
+
+local playerData={}
+local function getRate(plr)
+    local d=playerData[plr]; if not d then return 0 end
+    local total=0; for _,a in ipairs(d.animals) do total+=a.income end
+    return total
+end
+local function notifyPlayer(p,msg) notify:FireClient(p,msg) end
+local function assignBase(plr)
+    for _,slot in ipairs(baseSlots) do if not slot.owner then slot.owner=plr; slot.pad.BrickColor=BrickColor.new("Lime green"); return slot end end
+end
+Players.PlayerAdded:Connect(function(plr)
+    local data={cash=STARTING_CASH,animals={},upgrades={}}
+    playerData[plr]=data
+    local slot=assignBase(plr); data.base=slot
+    local ls=Instance.new("Folder"); ls.Name="leaderstats"; ls.Parent=plr
+    local cash=Instance.new("IntValue"); cash.Name="Cash"; cash.Value=data.cash; cash.Parent=ls
+    local rate=Instance.new("IntValue"); rate.Name="PerSecond"; rate.Value=0; rate.Parent=ls
+    plr.CharacterAdded:Connect(function(char)
+        task.wait(.3); local hrp=char:FindFirstChild("HumanoidRootPart")
+        if hrp and data.base then hrp.CFrame=CFrame.new(data.base.x,4,data.base.z+9) end
+    end)
+end)
+Players.PlayerRemoving:Connect(function(plr)
+    local d=playerData[plr]
+    if d then pcall(function() incomeStore:SetAsync(tostring(plr.UserId),getRate(plr)) end) end
+    if d and d.base then d.base.owner=nil; d.base.pad.BrickColor=BrickColor.new("Cyan") end
+    playerData[plr]=nil
+end)
+
+local function addAnimal(plr,spec)
+    local d=playerData[plr]; if not d then return end
+    table.insert(d.animals,{name=spec.name,income=spec.income,rarity=spec.rarity})
+    local slot=d.base
+    if slot then
+        local index=#d.animals
+        local display=part(slot.model,"Owned "..spec.name,Vector3.new(2.8,2,2.8),CFrame.new(slot.x-16+((index-1)%6)*6,2,slot.z-5+math.floor((index-1)/6)*7),spec.color,Enum.Material.Neon,Enum.PartType.Ball)
+        label(display,spec.name.."  +$"..spec.income.."/s",Color3.new(1,1,1),13)
+    end
+end
+
+action.OnServerEvent:Connect(function(plr,kind,arg)
+    local d=playerData[plr]; if not d then return end
+    if kind=="Claim" then
+        local target
+        for m,info in pairs(active) do if m.Parent and (m.PrimaryPart.Position- (plr.Character and plr.Character:GetPivot().Position or Vector3.zero)).Magnitude&lt;18 then target=m; break end end
+        if target then
+            local info=active[target]
+            if info and not info.claimed then
+                info.claimed=true; addAnimal(plr,info.spec); target:Destroy(); active[target]=nil
+                notifyPlayer(plr,"¡Has reclamado "..info.spec.name.."!")
+            end
+        else notifyPlayer(plr,"Acércate a un animal de la pasarela para reclamarlo.") end
+    elseif kind=="Buy" then
+        local items={SPEED={price=500},LUCK={price=1200},MAGNET={price=2500}}
+        local item=items[arg]
+        if item and d.cash&gt;=item.price then
+            d.cash-=item.price; d.upgrades[arg]=true
+            if arg=="SPEED" and plr.Character and plr.Character:FindFirstChildOfClass("Humanoid") then plr.Character.Humanoid.WalkSpeed=28 end
+            notifyPlayer(plr,"¡Mejora comprada: "..arg.."!")
+        else notifyPlayer(plr,"No tienes suficiente dinero.") end
+    elseif kind=="Rebirth" then
+        if d.cash&gt;=100000 then d.cash=0; d.animals={}; d.upgrades={}; notifyPlayer(plr,"¡REBIRTH completado! Multiplicador de ingresos mejorado.")
+        else notifyPlayer(plr,"Necesitas $100,000 para renacer.") end
+    elseif kind=="Admin" and plr.UserId==ADMIN_USER_ID then
+        if arg=="GiveCash" then d.cash+=1000000; notifyPlayer(plr,"Admin: +$1,000,000")
+        elseif arg=="SpawnMythic" then addAnimal(plr,species[5]); notifyPlayer(plr,"Admin: Mythic entregado.")
+        elseif arg=="ClearAnimals" then d.animals={}; notifyPlayer(plr,"Admin: inventario reiniciado.") end
+    end
+end)
+sync.OnServerInvoke=function(plr)
+    local d=playerData[plr]; if not d then return {} end
+    return {cash=d.cash,rate=getRate(plr),animals=d.animals,isAdmin=plr.UserId==ADMIN_USER_ID}
+end
+
+task.spawn(function()
+    while true do
+        task.wait(1)
+        for plr,d in pairs(playerData) do
+            d.cash+=getRate(plr)
+            local stats=plr:FindFirstChild("leaderstats")
+            if stats then stats.Cash.Value=d.cash; stats.PerSecond.Value=getRate(plr) end
+            pcall(function() incomeStore:SetAsync(tostring(plr.UserId),getRate(plr)) end)
+        end
+        local ok,pages=pcall(function() return incomeStore:GetSortedAsync(false,10) end)
+        if ok and pages then
+            local lines={}
+            for rank,entry in ipairs(pages:GetCurrentPage()) do
+                local name="Player "..entry.key
+                pcall(function() name=Players:GetNameFromUserIdAsync(tonumber(entry.key)) end)
+                lines[#lines+1]=string.format("%d. %s  —  $%d/s",rank,name,entry.value)
+            end
+            list.Text=table.concat(lines,"\n")
+        end
+    end
+end)
+
+-- World atmosphere
+game:GetService("Lighting").ClockTime=18.5
+game:GetService("Lighting").Brightness=2
+game:GetService("Lighting").Ambient=Color3.fromRGB(90,90,145)
+game:GetService("Lighting").OutdoorAmbient=Color3.fromRGB(65,70,120)
+</ProtectedString>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="StarterPlayer" referent="RBX1683a02e171b4d03">
+      <Properties>
+        <string name="Name">StarterPlayer</string>
+      </Properties>
+      <Item class="StarterPlayerScripts" referent="RBXe9a83e99e44c42a8">
+        <Properties>
+          <string name="Name">StarterPlayerScripts</string>
+        </Properties>
+        <Item class="LocalScript" referent="RBXe09d82428dad4ca0">
+          <Properties>
+            <string name="Name">StealAnimals_Client</string>
+            <ProtectedString name="Source">
+-- STEAL A ANIMALS | Client UI
+local Players=game:GetService("Players")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local TweenService=game:GetService("TweenService")
+local player=Players.LocalPlayer
+local remotes=ReplicatedStorage:WaitForChild("SAA_Remotes")
+local action=remotes:WaitForChild("Action")
+local notify=remotes:WaitForChild("Notify")
+local getData=remotes:WaitForChild("GetData")
+local gui=Instance.new("ScreenGui"); gui.Name="StealAnimalsUI"; gui.ResetOnSpawn=false; gui.Parent=player:WaitForChild("PlayerGui")
+
+local function corner(obj,r) local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,r or 14); c.Parent=obj end
+local function stroke(obj,color,thick) local s=Instance.new("UIStroke"); s.Color=color; s.Thickness=thick or 2; s.Parent=obj end
+local function text(parent,str,size,color,font)
+ local t=Instance.new("TextLabel"); t.BackgroundTransparency=1; t.Text=str; t.TextColor3=color or Color3.new(1,1,1); t.Font=font or Enum.Font.GothamBold; t.TextSize=size; t.Parent=parent; return t
+end
+local function button(parent,str,pos,size,callback,color)
+ local b=Instance.new("TextButton"); b.Position=pos; b.Size=size; b.Text=str; b.TextColor3=Color3.new(1,1,1); b.TextSize=17; b.Font=Enum.Font.GothamBlack; b.BackgroundColor3=color or Color3.fromRGB(46,66,110); b.AutoButtonColor=true; b.Parent=parent; corner(b,12); stroke(b,Color3.fromRGB(100,220,255),1.5); b.Activated:Connect(callback); return b
+end
+local hud=Instance.new("Frame"); hud.Size=UDim2.fromOffset(255,92); hud.Position=UDim2.new(0,20,0,20); hud.BackgroundColor3=Color3.fromRGB(16,22,45); hud.Parent=gui; corner(hud,18); stroke(hud,Color3.fromRGB(0,220,255),2)
+local cash=text(hud,"💰  $500",24,Color3.fromRGB(255,225,100)); cash.Position=UDim2.fromOffset(15,10); cash.Size=UDim2.new(1,-25,0,32); cash.TextXAlignment=Enum.TextXAlignment.Left
+local rate=text(hud,"⚡  $0 / second",17,Color3.fromRGB(110,245,255)); rate.Position=UDim2.fromOffset(15,49); rate.Size=UDim2.new(1,-25,0,25); rate.TextXAlignment=Enum.TextXAlignment.Left
+
+local nav=Instance.new("Frame"); nav.Size=UDim2.fromOffset(180,240); nav.Position=UDim2.new(1,-200,.5,-120); nav.BackgroundTransparency=1; nav.Parent=gui
+local panel=Instance.new("Frame"); panel.Size=UDim2.fromOffset(360,330); panel.Position=UDim2.new(.5,-180,.5,-165); panel.BackgroundColor3=Color3.fromRGB(17,24,49); panel.Visible=false; panel.Parent=gui; corner(panel,20); stroke(panel,Color3.fromRGB(0,220,255),2)
+local heading=text(panel,"ANIMAL INDEX",24,Color3.fromRGB(100,240,255)); heading.Size=UDim2.new(1,0,0,52)
+local content=text(panel,"Your collection will appear here.",17); content.Position=UDim2.fromOffset(20,65); content.Size=UDim2.new(1,-40,1,-85); content.TextYAlignment=Enum.TextYAlignment.Top; content.TextWrapped=true
+local function show(title,body)
+ panel.Visible=true; heading.Text=title; content.Text=body
+end
+button(nav,"📖  INDEX",UDim2.fromOffset(0,0),UDim2.fromOffset(180,48),function()
+ local d=getData:InvokeServer(); local lines={}
+ for _,a in ipairs(d.animals or {}) do table.insert(lines,"• "..a.name.."  |  +"..a.income.."/s") end
+ show("📖 ANIMAL INDEX",#lines&gt;0 and table.concat(lines,"\n") or "Todavía no tienes animales.\n¡Reclama uno en la pasarela!")
+end,Color3.fromRGB(45,80,145))
+button(nav,"♻  REBIRTH",UDim2.fromOffset(0,58),UDim2.fromOffset(180,48),function()
+ show("♻ REBIRTH","Reinicia tu progreso a cambio de prestigio.\n\nRequisito: $100,000\n\nPulsa CONFIRMAR para renacer.")
+ button(panel,"CONFIRMAR REBIRTH",UDim2.new(0,35,1,-62),UDim2.new(1,-70,0,44),function() action:FireServer("Rebirth"); panel.Visible=false end,Color3.fromRGB(145,65,190))
+end,Color3.fromRGB(100,65,155))
+button(nav,"🛒  ITEM SHOP",UDim2.fromOffset(0,116),UDim2.fromOffset(180,48),function()
+ show("🛒 ITEM SHOP","SPEED — $500\nMás velocidad al caminar.\n\nLUCK — $1,200\nMejora futura de suerte.\n\nMAGNET — $2,500\nAtrae recompensas.")
+ button(panel,"BUY SPEED  $500",UDim2.new(0,20,1,-150),UDim2.new(1,-40,0,38),function() action:FireServer("Buy","SPEED") end)
+ button(panel,"BUY LUCK  $1,200",UDim2.new(0,20,1,-105),UDim2.new(1,-40,0,38),function() action:FireServer("Buy","LUCK") end)
+ button(panel,"BUY MAGNET  $2,500",UDim2.new(0,20,1,-60),UDim2.new(1,-40,0,38),function() action:FireServer("Buy","MAGNET") end)
+end,Color3.fromRGB(20,125,130))
+local adminButton
+local d=getData:InvokeServer()
+if d.isAdmin then
+ adminButton=button(nav,"⚙  ADMIN PANEL",UDim2.fromOffset(0,174),UDim2.fromOffset(180,48),function()
+ show("⚙ ADMIN PANEL","Herramientas de administrador seguras.\nSolo UserId 8412936674.")
+ button(panel,"+$1,000,000 CASH",UDim2.new(0,20,1,-150),UDim2.new(1,-40,0,38),function() action:FireServer("Admin","GiveCash") end,Color3.fromRGB(150,90,35))
+ button(panel,"SPAWN MYTHIC",UDim2.new(0,20,1,-105),UDim2.new(1,-40,0,38),function() action:FireServer("Admin","SpawnMythic") end,Color3.fromRGB(125,65,160))
+ button(panel,"CLEAR ANIMALS",UDim2.new(0,20,1,-60),UDim2.new(1,-40,0,38),function() action:FireServer("Admin","ClearAnimals") end,Color3.fromRGB(145,55,70))
+end,Color3.fromRGB(130,55,70))
+end
+button(gui,"✕",UDim2.new(.5,150,.5,-165),UDim2.fromOffset(40,40),function() panel.Visible=false end,Color3.fromRGB(145,55,70))
+button(gui,"🐾  CLAIM NEARBY",UDim2.new(.5,-105,1,-82),UDim2.fromOffset(210,55),function() action:FireServer("Claim") end,Color3.fromRGB(0,135,140))
+notify.OnClientEvent:Connect(function(msg)
+ local toast=text(gui,"",18,Color3.new(1,1,1)); toast.Size=UDim2.fromOffset(420,48); toast.Position=UDim2.new(.5,-210,.18,0); toast.BackgroundColor3=Color3.fromRGB(20,30,60); toast.BackgroundTransparency=0; toast.Text=msg; corner(toast,14); stroke(toast,Color3.fromRGB(0,220,255),2)
+ task.delay(2.5,function() if toast then toast:Destroy() end end)
+end)
+task.spawn(function()
+ while true do
+  local ok,data=pcall(function() return getData:InvokeServer() end)
+  if ok and data then cash.Text="💰  $"..tostring(data.cash or 0); rate.Text="⚡  $"..tostring(data.rate or 0).." / second" end
+  task.wait(1)
+ end
+end)
+</ProtectedString>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="ReplicatedStorage" referent="RBX62eccd12de8b40d1">
+      <Properties>
+        <string name="Name">ReplicatedStorage</string>
+      </Properties>
+    </Item>
+    <Item class="Workspace" referent="RBX2cf674aaa12f447d">
+      <Properties>
+        <string name="Name">Workspace</string>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>
