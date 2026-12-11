@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<roblox version="4">
+  <External>null</External>
+  <External>nil</External>
+  <Item class="Workspace" referent="RBX200">
+<Properties><string name="Name">Workspace</string><bool name="FilteringEnabled">true</bool></Properties><Item class="Model" referent="RBX100">
+<Properties><string name="Name">Pepe</string><bool name="Archivable">true</bool></Properties><Item class="Part" referent="RBX0">
+<Properties><string name="Name">HumanoidRootPart</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">1</float><Vector3 name="Size"><X>2</X><Y>2</Y><Z>1</Z></Vector3><Color3 name="Color"><R>0.2</R><G>0.2</G><B>0.2</B></Color3><CoordinateFrame name="CFrame"><X>0</X><Y>3</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">0</token></Properties>
+</Item><Item class="Part" referent="RBX1">
+<Properties><string name="Name">Torso</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>2</X><Y>2</Y><Z>1</Z></Vector3><Color3 name="Color"><R>0.16</R><G>0.58</G><B>0.24</B></Color3><CoordinateFrame name="CFrame"><X>0</X><Y>3</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">0</token></Properties>
+</Item><Item class="Part" referent="RBX2">
+<Properties><string name="Name">Head</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>2</X><Y>1.35</Y><Z>1.2</Z></Vector3><Color3 name="Color"><R>0.2</R><G>0.72</G><B>0.3</B></Color3><CoordinateFrame name="CFrame"><X>0</X><Y>4.55</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">0</token></Properties>
+</Item><Item class="Part" referent="RBX3">
+<Properties><string name="Name">Left Arm</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>1</X><Y>2</Y><Z>1</Z></Vector3><Color3 name="Color"><R>0.2</R><G>0.72</G><B>0.3</B></Color3><CoordinateFrame name="CFrame"><X>-1.5</X><Y>3</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">0</token></Properties>
+</Item><Item class="Part" referent="RBX4">
+<Properties><string name="Name">Right Arm</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>1</X><Y>2</Y><Z>1</Z></Vector3><Color3 name="Color"><R>0.2</R><G>0.72</G><B>0.3</B></Color3><CoordinateFrame name="CFrame"><X>1.5</X><Y>3</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">0</token></Properties>
+</Item><Item class="Part" referent="RBX5">
+<Properties><string name="Name">Left Leg</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>1</X><Y>2</Y><Z>1</Z></Vector3><Color3 name="Color"><R>0.12</R><G>0.35</G><B>0.18</B></Color3><CoordinateFrame name="CFrame"><X>-0.5</X><Y>1.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">0</token></Properties>
+</Item><Item class="Part" referent="RBX6">
+<Properties><string name="Name">Right Leg</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>1</X><Y>2</Y><Z>1</Z></Vector3><Color3 name="Color"><R>0.12</R><G>0.35</G><B>0.18</B></Color3><CoordinateFrame name="CFrame"><X>0.5</X><Y>1.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">0</token></Properties>
+</Item><Item class="Part" referent="RBX7">
+<Properties><string name="Name">EyeL</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>0.58</X><Y>0.58</Y><Z>0.48</Z></Vector3><Color3 name="Color"><R>0.25</R><G>0.78</G><B>0.34</B></Color3><CoordinateFrame name="CFrame"><X>-0.48</X><Y>5.25</Y><Z>-0.36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">1</token></Properties>
+</Item><Item class="Part" referent="RBX8">
+<Properties><string name="Name">EyeR</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>0.58</X><Y>0.58</Y><Z>0.48</Z></Vector3><Color3 name="Color"><R>0.25</R><G>0.78</G><B>0.34</B></Color3><CoordinateFrame name="CFrame"><X>0.48</X><Y>5.25</Y><Z>-0.36</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">1</token></Properties>
+</Item><Item class="Part" referent="RBX9">
+<Properties><string name="Name">PupilL</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>0.23</X><Y>0.28</Y><Z>0.12</Z></Vector3><Color3 name="Color"><R>0.02</R><G>0.02</G><B>0.02</B></Color3><CoordinateFrame name="CFrame"><X>-0.48</X><Y>5.25</Y><Z>-0.59</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">1</token></Properties>
+</Item><Item class="Part" referent="RBX10">
+<Properties><string name="Name">PupilR</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>0.23</X><Y>0.28</Y><Z>0.12</Z></Vector3><Color3 name="Color"><R>0.02</R><G>0.02</G><B>0.02</B></Color3><CoordinateFrame name="CFrame"><X>0.48</X><Y>5.25</Y><Z>-0.59</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">1</token></Properties>
+</Item><Item class="Part" referent="RBX11">
+<Properties><string name="Name">Mouth</string><bool name="Anchored">false</bool><bool name="CanCollide">true</bool><bool name="CastShadow">true</bool><float name="Transparency">0</float><Vector3 name="Size"><X>0.82</X><Y>0.12</Y><Z>0.08</Z></Vector3><Color3 name="Color"><R>0.55</R><G>0.08</G><B>0.12</B></Color3><CoordinateFrame name="CFrame"><X>0</X><Y>4.18</Y><Z>-0.615</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><token name="Shape">0</token></Properties>
+</Item><Item class="Motor6D" referent="RBX20">
+<Properties><string name="Name">RootJoint</string><Ref name="Part0">RBX0</Ref><Ref name="Part1">RBX1</Ref><CoordinateFrame name="C0"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><CoordinateFrame name="C1"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="Enabled">true</bool></Properties>
+</Item><Item class="Motor6D" referent="RBX21">
+<Properties><string name="Name">Neck</string><Ref name="Part0">RBX1</Ref><Ref name="Part1">RBX2</Ref><CoordinateFrame name="C0"><X>0</X><Y>1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><CoordinateFrame name="C1"><X>0</X><Y>-0.55</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="Enabled">true</bool></Properties>
+</Item><Item class="Motor6D" referent="RBX22">
+<Properties><string name="Name">Left Shoulder</string><Ref name="Part0">RBX1</Ref><Ref name="Part1">RBX3</Ref><CoordinateFrame name="C0"><X>-1</X><Y>0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><CoordinateFrame name="C1"><X>0.5</X><Y>0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="Enabled">true</bool></Properties>
+</Item><Item class="Motor6D" referent="RBX23">
+<Properties><string name="Name">Right Shoulder</string><Ref name="Part0">RBX1</Ref><Ref name="Part1">RBX4</Ref><CoordinateFrame name="C0"><X>1</X><Y>0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><CoordinateFrame name="C1"><X>-0.5</X><Y>0.5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="Enabled">true</bool></Properties>
+</Item><Item class="Motor6D" referent="RBX24">
+<Properties><string name="Name">Left Hip</string><Ref name="Part0">RBX1</Ref><Ref name="Part1">RBX5</Ref><CoordinateFrame name="C0"><X>-0.5</X><Y>-1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><CoordinateFrame name="C1"><X>0</X><Y>1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="Enabled">true</bool></Properties>
+</Item><Item class="Motor6D" referent="RBX25">
+<Properties><string name="Name">Right Hip</string><Ref name="Part0">RBX1</Ref><Ref name="Part1">RBX6</Ref><CoordinateFrame name="C0"><X>0.5</X><Y>-1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><CoordinateFrame name="C1"><X>0</X><Y>1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="Enabled">true</bool></Properties>
+</Item><Item class="Humanoid" referent="RBX31">
+<Properties><string name="Name">Humanoid</string><float name="HipHeight">0</float><float name="WalkSpeed">16</float><float name="JumpPower">50</float><float name="MaxHealth">100</float><float name="Health">100</float><token name="RigType">0</token></Properties>
+</Item><Item class="Animator" referent="RBX32">
+<Properties><string name="Name">Animator</string></Properties>
+</Item><Item class="Script" referent="RBX30">
+<Properties><string name="Name">PepeAnimations</string><string name="Source">local character = script.Parent
+local humanoid = character:WaitForChild("Humanoid")
+local root = character:WaitForChild("HumanoidRootPart")
+local torso = character:WaitForChild("Torso")
+local neck = torso:WaitForChild("Neck")
+local leftShoulder = torso:WaitForChild("Left Shoulder")
+local rightShoulder = torso:WaitForChild("Right Shoulder")
+local leftHip = torso:WaitForChild("Left Hip")
+local rightHip = torso:WaitForChild("Right Hip")
+local rootJoint = root:WaitForChild("RootJoint")
+local RunService = game:GetService("RunService")
+
+local phase = 0
+RunService.Heartbeat:Connect(function(dt)
+    phase += dt
+    local speed = humanoid.MoveDirection.Magnitude
+    local state = humanoid:GetState()
+    local moving = speed &gt; 0.05
+    local swing = math.sin(phase * (moving and 9 or 2))
+    local amount = moving and math.clamp(speed, 0, 1) or 0.12
+
+    -- Gentle idle breathing; exaggerated arm/leg swing while walking.
+    rootJoint.Transform = CFrame.new(0, math.abs(swing) * 0.035 * (moving and 1 or 0.6), 0)
+        * CFrame.Angles(math.rad(moving and -4 or 1.5), 0, 0)
+    neck.Transform = CFrame.Angles(math.rad(math.sin(phase * 1.4) * 2), 0, 0)
+
+    leftShoulder.Transform = CFrame.Angles(math.rad(swing * 42 * amount), 0, math.rad(-4))
+    rightShoulder.Transform = CFrame.Angles(math.rad(-swing * 42 * amount), 0, math.rad(4))
+    leftHip.Transform = CFrame.Angles(math.rad(-swing * 48 * amount), 0, 0)
+    rightHip.Transform = CFrame.Angles(math.rad(swing * 48 * amount), 0, 0)
+
+    if state == Enum.HumanoidStateType.Jumping or state == Enum.HumanoidStateType.Freefall then
+        leftShoulder.Transform = CFrame.Angles(math.rad(-65), 0, math.rad(-12))
+        rightShoulder.Transform = CFrame.Angles(math.rad(-65), 0, math.rad(12))
+        leftHip.Transform = CFrame.Angles(math.rad(18), 0, 0)
+        rightHip.Transform = CFrame.Angles(math.rad(18), 0, 0)
+    end
+end)
+</string><bool name="Disabled">false</bool></Properties>
+</Item>
+</Item>
+</Item>
+</roblox>
